@@ -192,6 +192,7 @@ export function App() {
               <SunsetHero
                 language={language}
                 onLanguageChange={setLanguage}
+                isRevealed={gateState === 'invitation'}
               />
               <CountdownSection
                 language={language}

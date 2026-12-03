@@ -1,8 +1,9 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
 import {
   ROYAL_EASE,
   ROYAL_VIEWPORT,
-  createSectionReveal,
+  createFadeIn,
   createStaggerContainer,
   createStaggerItem,
 } from '../animations/royalMotion';
@@ -30,13 +31,15 @@ function formatWishDate(isoDate, isMarathi) {
  * (never as HTML) with staggered entrance cards and an empty state.
  */
 export function WishesWall({ language = 'en', responses = [] }) {
+  const emptyCardRef = useRef(null);
+  const emptyCardInView = useInView(emptyCardRef, { once: true, amount: 0.2 });
   const prefersReducedMotion = usePrefersReducedMotion();
   const isMarathi = language === 'mr';
   const copy = INVITATION_META.wishes[language];
 
   const wishes = getPublicWishes(responses);
-  const containerVariants = createStaggerContainer(prefersReducedMotion, 0.08, 0.05);
-  const itemVariants = createStaggerItem(prefersReducedMotion, 14);
+  const containerVariants = createStaggerContainer(prefersReducedMotion, 0.1, 0.28);
+  const itemVariants = createStaggerItem(prefersReducedMotion, 16);
 
   return (
     <section
@@ -46,14 +49,20 @@ export function WishesWall({ language = 'en', responses = [] }) {
     >
       <SectionBackdrop
         src="images/backgrounds/bg-wishes.webp"
-        scrimClassName="bg-[#160D0E]/48"
+        scrimClassName="bg-[#160D0E]/45"
       />
 
-      <motion.div
-        {...createSectionReveal(prefersReducedMotion)}
-        className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center text-center"
-      >
-        <p
+      {/* Warm Golden Atmosphere */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(circle_at_50%_38%,rgba(233,212,165,0.1)_0%,transparent_60%)]"
+      />
+
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center text-center">
+        <motion.p
+          {...createFadeIn(prefersReducedMotion, 0.08, 0.7)}
+          whileInView={{ opacity: 1 }}
+          viewport={ROYAL_VIEWPORT}
           lang={isMarathi ? 'mr' : 'en'}
           className="text-[clamp(0.65rem,1.4vw,0.82rem)] font-semibold uppercase tracking-[0.28em] text-[#E9D4A5]/85"
           style={{
@@ -63,27 +72,74 @@ export function WishesWall({ language = 'en', responses = [] }) {
           }}
         >
           {copy.eyebrow}
-        </p>
+        </motion.p>
 
-        <h2
-          lang={isMarathi ? 'mr' : 'en'}
-          className="royal-gold-gradient-text mt-2 text-[clamp(1.5rem,4vw,2.5rem)] font-bold tracking-wider"
-          style={{
-            fontFamily: isMarathi
-              ? 'var(--font-marathi-display)'
-              : 'var(--font-royal)',
-          }}
-        >
-          {copy.heading}
-        </h2>
+        <div className="mt-2 overflow-hidden py-0.5">
+          <motion.h2
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: '100%' }}
+            whileInView={{ opacity: 1, y: '0%' }}
+            viewport={ROYAL_VIEWPORT}
+            transition={{
+              duration: prefersReducedMotion ? 0.25 : 0.85,
+              delay: prefersReducedMotion ? 0 : 0.2,
+              ease: ROYAL_EASE,
+            }}
+            lang={isMarathi ? 'mr' : 'en'}
+            className={`${
+              prefersReducedMotion
+                ? 'royal-gold-gradient-text'
+                : 'royal-gold-sweep-text'
+            } text-[clamp(1.5rem,4vw,2.5rem)] font-bold tracking-wider`}
+            style={{
+              fontFamily: isMarathi
+                ? 'var(--font-marathi-display)'
+                : 'var(--font-royal)',
+              animationDelay: prefersReducedMotion ? undefined : '0.45s',
+            }}
+          >
+            {copy.heading}
+          </motion.h2>
+        </div>
 
         <GoldDivider className="my-5 max-w-[180px]" />
 
         {wishes.length === 0 ? (
-          <div className="mx-auto mt-2 w-full max-w-md rounded-xl border border-[#C6A15B]/40 bg-[#280A13]/70 px-6 py-8 text-center">
-            <p
+          <motion.div
+            ref={emptyCardRef}
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 20, scale: 0.96 }}
+            animate={emptyCardInView ? { opacity: 1, y: 0, scale: 1 } : undefined}
+            transition={{ duration: prefersReducedMotion ? 0.25 : 0.75, delay: 0.25, ease: ROYAL_EASE }}
+            className="relative mx-auto mt-2 w-full max-w-md overflow-hidden rounded-xl border border-[#C6A15B]/45 bg-[#280A13]/75 px-6 py-8 text-center shadow-[0_14px_38px_rgba(0,0,0,0.45)] backdrop-blur-sm"
+          >
+            {/* Progressive Golden Border Draw */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-1 h-[calc(100%-0.5rem)] w-[calc(100%-0.5rem)]"
+            >
+              <motion.rect
+                x="0.5"
+                y="0.5"
+                width="99"
+                height="99"
+                rx="2"
+                fill="none"
+                stroke="#E9D4A5"
+                strokeOpacity="0.38"
+                strokeWidth="0.45"
+                initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0.25 }}
+                animate={emptyCardInView ? { pathLength: 1, opacity: 1 } : undefined}
+                transition={{ duration: prefersReducedMotion ? 0.2 : 0.95, delay: 0.36, ease: ROYAL_EASE }}
+              />
+            </svg>
+
+            <motion.p
+              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+              animate={emptyCardInView ? { opacity: 1, y: 0 } : undefined}
+              transition={{ duration: prefersReducedMotion ? 0.2 : 0.65, delay: 0.48, ease: ROYAL_EASE }}
               lang={isMarathi ? 'mr' : 'en'}
-              className="text-base sm:text-lg font-semibold text-[#E9D4A5]"
+              className="relative z-10 text-base sm:text-lg font-semibold text-[#E9D4A5]"
               style={{
                 fontFamily: isMarathi
                   ? 'var(--font-marathi-display)'
@@ -91,10 +147,13 @@ export function WishesWall({ language = 'en', responses = [] }) {
               }}
             >
               {copy.emptyTitle}
-            </p>
-            <p
+            </motion.p>
+            <motion.p
+              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+              animate={emptyCardInView ? { opacity: 1, y: 0 } : undefined}
+              transition={{ duration: prefersReducedMotion ? 0.2 : 0.65, delay: 0.64, ease: ROYAL_EASE }}
               lang={isMarathi ? 'mr' : 'en'}
-              className="mt-2 text-xs sm:text-sm leading-relaxed text-[#F5EBDD]/80"
+              className="relative z-10 mt-2 text-xs sm:text-sm leading-relaxed text-[#F5EBDD]/80"
               style={{
                 fontFamily: isMarathi
                   ? 'var(--font-marathi-body)'
@@ -102,8 +161,8 @@ export function WishesWall({ language = 'en', responses = [] }) {
               }}
             >
               {copy.emptySubtitle}
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
         ) : (
           <motion.div
             variants={containerVariants}
@@ -150,7 +209,7 @@ export function WishesWall({ language = 'en', responses = [] }) {
             ))}
           </motion.div>
         )}
-      </motion.div>
+      </div>
     </section>
   );
 }

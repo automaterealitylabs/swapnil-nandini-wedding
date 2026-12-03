@@ -106,8 +106,9 @@ export function CornerFiligree({ position = 'top-left', className = '' }) {
 /**
  * Symmetrical royal divider with central lotus-diamond motif.
  */
-export function GoldDivider({ className = '' }) {
+export function GoldDivider({ className = '', isInView }) {
   const prefersReducedMotion = usePrefersReducedMotion();
+  const useControlled = typeof isInView === 'boolean';
 
   return (
     <div
@@ -116,8 +117,9 @@ export function GoldDivider({ className = '' }) {
     >
       <motion.span
         initial={prefersReducedMotion ? false : { scaleX: 0, opacity: 0 }}
-        whileInView={{ scaleX: 1, opacity: 1 }}
-        viewport={ROYAL_VIEWPORT}
+        animate={useControlled ? (isInView ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }) : undefined}
+        whileInView={useControlled ? undefined : { scaleX: 1, opacity: 1 }}
+        viewport={useControlled ? undefined : ROYAL_VIEWPORT}
         transition={{ duration: prefersReducedMotion ? 0.15 : 0.75, ease: ROYAL_EASE }}
         style={{ transformOrigin: 'right center' }}
         className="h-px flex-1 bg-gradient-to-r from-transparent via-[#C6A15B]/70 to-[#E9D4A5]"
@@ -126,8 +128,9 @@ export function GoldDivider({ className = '' }) {
         viewBox="0 0 40 20"
         fill="none"
         initial={prefersReducedMotion ? false : { scale: 0.6, opacity: 0 }}
-        whileInView={{ scale: 1, opacity: 1 }}
-        viewport={ROYAL_VIEWPORT}
+        animate={useControlled ? (isInView ? { scale: 1, opacity: 1 } : { scale: 0.6, opacity: 0 }) : undefined}
+        whileInView={useControlled ? undefined : { scale: 1, opacity: 1 }}
+        viewport={useControlled ? undefined : ROYAL_VIEWPORT}
         transition={{ duration: prefersReducedMotion ? 0.15 : 0.55, ease: ROYAL_EASE }}
         className="h-5 w-10 shrink-0"
       >
@@ -143,8 +146,9 @@ export function GoldDivider({ className = '' }) {
       </motion.svg>
       <motion.span
         initial={prefersReducedMotion ? false : { scaleX: 0, opacity: 0 }}
-        whileInView={{ scaleX: 1, opacity: 1 }}
-        viewport={ROYAL_VIEWPORT}
+        animate={useControlled ? (isInView ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }) : undefined}
+        whileInView={useControlled ? undefined : { scaleX: 1, opacity: 1 }}
+        viewport={useControlled ? undefined : ROYAL_VIEWPORT}
         transition={{ duration: prefersReducedMotion ? 0.15 : 0.75, ease: ROYAL_EASE }}
         style={{ transformOrigin: 'left center' }}
         className="h-px flex-1 bg-gradient-to-l from-transparent via-[#C6A15B]/70 to-[#E9D4A5]"

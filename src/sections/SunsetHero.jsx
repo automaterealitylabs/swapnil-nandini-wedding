@@ -19,7 +19,11 @@ import { smoothScrollToId } from '../utils/smoothScroll';
  * fluid clamp() script typography anchored cleanly in the upper sunset sky
  * above the central palace dome across 320px–1920px+ viewports.
  */
-export function SunsetHero({ language: controlledLanguage, onLanguageChange }) {
+export function SunsetHero({
+  language: controlledLanguage,
+  onLanguageChange,
+  isRevealed = true,
+}) {
   const heroRef = useRef(null);
   const [internalLanguage, setInternalLanguage] = useState('en');
   const language = controlledLanguage ?? internalLanguage;
@@ -81,7 +85,23 @@ export function SunsetHero({ language: controlledLanguage, onLanguageChange }) {
         >
           {/* 4. SHUBH VIVAH — subtle fade-in after both couple names have settled */}
           <motion.p
-            {...createLetterReveal(prefersReducedMotion, 2.65, '0.2em', '0.34em', 0.85)}
+            initial={
+              prefersReducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, y: 8, letterSpacing: '0.2em' }
+            }
+            animate={
+              isRevealed
+                ? prefersReducedMotion
+                  ? { opacity: 1 }
+                  : { opacity: 1, y: 0, letterSpacing: '0.34em' }
+                : undefined
+            }
+            transition={{
+              duration: prefersReducedMotion ? 0.2 : 0.85,
+              delay: prefersReducedMotion ? 0 : 2.65,
+              ease: ROYAL_EASE,
+            }}
             lang={isMarathi ? 'mr' : 'en'}
             className="max-w-full text-[clamp(0.7rem,1.35vw,0.92rem)] font-semibold uppercase text-[#E9D4A5] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]"
             style={{
@@ -110,13 +130,15 @@ export function SunsetHero({ language: controlledLanguage, onLanguageChange }) {
                     }
               }
               animate={
-                prefersReducedMotion
-                  ? { opacity: 1 }
-                  : {
-                      opacity: 1,
-                      y: 0,
-                      clipPath: 'inset(0% 0% 0% 0%)',
-                    }
+                isRevealed
+                  ? prefersReducedMotion
+                    ? { opacity: 1 }
+                    : {
+                        opacity: 1,
+                        y: 0,
+                        clipPath: 'inset(0% 0% 0% 0%)',
+                      }
+                  : undefined
               }
               transition={{
                 duration: prefersReducedMotion ? 0.25 : 1.25,
@@ -125,9 +147,9 @@ export function SunsetHero({ language: controlledLanguage, onLanguageChange }) {
               }}
               lang={isMarathi ? 'mr' : 'en'}
               className={`${
-                prefersReducedMotion
-                  ? 'royal-gold-gradient-text'
-                  : 'royal-gold-sweep-text'
+                !prefersReducedMotion && isRevealed
+                  ? 'royal-gold-sweep-text'
+                  : 'royal-gold-gradient-text'
               } inline-block overflow-visible px-6 sm:px-10 py-2 sm:py-3 -my-2 sm:-my-3 font-normal leading-[1.22] ${
                 isMarathi
                   ? 'text-[clamp(2.9rem,min(13vw,11.5dvh),6.25rem)]'
@@ -151,9 +173,11 @@ export function SunsetHero({ language: controlledLanguage, onLanguageChange }) {
                   : { opacity: 0, scale: 0.76, rotate: -6, y: 8 }
               }
               animate={
-                prefersReducedMotion
-                  ? { opacity: 1 }
-                  : { opacity: 1, scale: 1, rotate: 0, y: 0 }
+                isRevealed
+                  ? prefersReducedMotion
+                    ? { opacity: 1 }
+                    : { opacity: 1, scale: 1, rotate: 0, y: 0 }
+                  : undefined
               }
               transition={{
                 duration: prefersReducedMotion ? 0.2 : 0.85,
@@ -178,13 +202,15 @@ export function SunsetHero({ language: controlledLanguage, onLanguageChange }) {
                     }
               }
               animate={
-                prefersReducedMotion
-                  ? { opacity: 1 }
-                  : {
-                      opacity: 1,
-                      y: 0,
-                      clipPath: 'inset(0% 0% 0% 0%)',
-                    }
+                isRevealed
+                  ? prefersReducedMotion
+                    ? { opacity: 1 }
+                    : {
+                        opacity: 1,
+                        y: 0,
+                        clipPath: 'inset(0% 0% 0% 0%)',
+                      }
+                  : undefined
               }
               transition={{
                 duration: prefersReducedMotion ? 0.25 : 1.25,
@@ -193,9 +219,9 @@ export function SunsetHero({ language: controlledLanguage, onLanguageChange }) {
               }}
               lang={isMarathi ? 'mr' : 'en'}
               className={`${
-                prefersReducedMotion
-                  ? 'royal-gold-gradient-text'
-                  : 'royal-gold-sweep-text'
+                !prefersReducedMotion && isRevealed
+                  ? 'royal-gold-sweep-text'
+                  : 'royal-gold-gradient-text'
               } inline-block overflow-visible px-6 sm:px-10 py-2 sm:py-3 -my-2 sm:-my-3 font-normal leading-[1.22] ${
                 isMarathi
                   ? 'text-[clamp(2.9rem,min(13vw,11.5dvh),6.25rem)]'
@@ -215,7 +241,13 @@ export function SunsetHero({ language: controlledLanguage, onLanguageChange }) {
 
         {/* 5. Refined Scroll Cue — reveals last */}
         <motion.div
-          {...createFadeUp(prefersReducedMotion, 3.15, 10, 0.7)}
+          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+          animate={isRevealed ? { opacity: 1, y: 0 } : undefined}
+          transition={{
+            duration: prefersReducedMotion ? 0.2 : 0.7,
+            delay: prefersReducedMotion ? 0 : 3.15,
+            ease: ROYAL_EASE,
+          }}
           className="relative z-20 flex flex-col items-center pt-1"
         >
           <button

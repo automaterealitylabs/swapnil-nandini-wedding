@@ -51,16 +51,16 @@ export function FamilySection({ language = 'en' }) {
     >
       <SectionBackdrop
         src="images/backgrounds/bg-family.webp"
-        scrimClassName="bg-[#160D0E]/48"
+        scrimClassName="bg-[#160D0E]/42"
       />
 
       {/* Warm Golden Palace Lighting Atmosphere */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(circle_at_50%_20%,rgba(233,212,165,0.1)_0%,transparent_55%)]"
+        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(circle_at_50%_20%,rgba(233,212,165,0.12)_0%,transparent_58%)]"
       />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center gap-16 sm:gap-20 text-center">
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center gap-14 sm:gap-16 text-center">
         {/* 1. FAMILY HOSTS */}
         <div ref={hostsRef} className="w-full">
           <motion.p
@@ -144,6 +144,12 @@ export function FamilySection({ language = 'en' }) {
           </motion.div>
         </div>
 
+        {/* Subtle Transition Hairline Between Family Groups */}
+        <span
+          aria-hidden="true"
+          className="h-px w-28 bg-gradient-to-r from-transparent via-[#C6A15B]/45 to-transparent"
+        />
+
         {/* 2. SWAGATOTSUK — WELCOMING FAMILY */}
         <div ref={welcomersRef} className="w-full">
           <motion.p
@@ -223,96 +229,108 @@ export function FamilySection({ language = 'en' }) {
           </motion.div>
         </div>
 
-        {/* 3. CHILDREN'S INVITATION */}
-        <div className="w-full">
+        {/* 3. CHILDREN'S INVITATION & 4. SPECIAL LITTLE INVITATION */}
+        <div className="flex w-full flex-col items-center">
           <ChildrensScroll data={children} isMarathi={isMarathi} />
+
+          {/* Subtle Vertical Gold Connector */}
+          <span
+            aria-hidden="true"
+            className="my-6 h-8 w-px bg-gradient-to-b from-[#C6A15B]/55 via-[#E9D4A5]/45 to-[#C6A15B]/55"
+          />
+
+          {/* 4. SPECIAL INVITATION FROM AGASTYA */}
+          <motion.div
+            ref={agastyaRef}
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 22, scale: 0.96 }}
+            animate={agastyaInView ? { opacity: 1, y: 0, scale: 1 } : undefined}
+            transition={{ duration: prefersReducedMotion ? 0.25 : 0.8, ease: ROYAL_EASE }}
+            className="relative mx-auto w-full max-w-lg overflow-hidden rounded-2xl border border-[#C6A15B]/75 bg-gradient-to-b from-[#164E4A]/65 via-[#172C2A]/82 to-[#2B0A14]/95 p-2 text-center shadow-[0_18px_46px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(245,235,221,0.14)] backdrop-blur-sm"
+          >
+            <div className="relative rounded-xl border border-[#E9D4A5]/32 px-6 py-7 sm:px-9 sm:py-8">
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={agastyaInView ? { opacity: 1 } : undefined}
+                transition={{ duration: 0.4, delay: prefersReducedMotion ? 0 : 0.2 }}
+              >
+                <CornerFiligree position="top-left" className="absolute left-1.5 top-1.5 h-4 w-4 opacity-80" />
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={agastyaInView ? { opacity: 1 } : undefined}
+                transition={{ duration: 0.4, delay: prefersReducedMotion ? 0 : 0.28 }}
+              >
+                <CornerFiligree position="top-right" className="absolute right-1.5 top-1.5 h-4 w-4 opacity-80" />
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={agastyaInView ? { opacity: 1 } : undefined}
+                transition={{ duration: 0.4, delay: prefersReducedMotion ? 0 : 0.36 }}
+              >
+                <CornerFiligree position="bottom-left" className="absolute bottom-1.5 left-1.5 h-4 w-4 opacity-80" />
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={agastyaInView ? { opacity: 1 } : undefined}
+                transition={{ duration: 0.4, delay: prefersReducedMotion ? 0 : 0.44 }}
+              >
+                <CornerFiligree position="bottom-right" className="absolute bottom-1.5 right-1.5 h-4 w-4 opacity-80" />
+              </motion.div>
+
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={agastyaInView ? { opacity: 1 } : undefined}
+                transition={{ duration: prefersReducedMotion ? 0.2 : 0.6, delay: 0.36, ease: ROYAL_EASE }}
+                lang={isMarathi ? 'mr' : 'en'}
+                className="text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.26em] text-[#E9D4A5]/90"
+                style={{
+                  fontFamily: isMarathi
+                    ? 'var(--font-marathi-body)'
+                    : 'var(--font-royal)',
+                }}
+              >
+                {isMarathi ? agastya.eyebrowMr : agastya.eyebrowEn}
+              </motion.p>
+
+              <motion.p
+                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+                animate={agastyaInView ? { opacity: 1, y: 0 } : undefined}
+                transition={{ duration: prefersReducedMotion ? 0.2 : 0.7, delay: 0.5, ease: ROYAL_EASE }}
+                lang="mr"
+                className="mt-3.5 text-[16.5px] sm:text-[18.5px] leading-[1.75] text-[#F5EBDD]"
+                style={{ fontFamily: 'var(--font-marathi-body)' }}
+              >
+                {agastya.message}
+              </motion.p>
+
+              <GoldDivider isInView={agastyaInView} className="my-4 max-w-[140px]" />
+
+              {/* Prominent Signature Presentation for Agastya Kahalkar */}
+              <div className="overflow-hidden py-0.5">
+                <motion.div
+                  initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: '100%' }}
+                  animate={agastyaInView ? { opacity: 1, y: '0%' } : undefined}
+                  transition={{ duration: prefersReducedMotion ? 0.25 : 0.8, delay: 0.72, ease: ROYAL_EASE }}
+                  className="inline-block rounded-lg border border-[#C6A15B]/35 bg-[#16070B]/45 px-5 py-2"
+                >
+                  <p
+                    className={`${
+                      !prefersReducedMotion && agastyaInView
+                        ? 'royal-gold-sweep-text'
+                        : 'royal-gold-gradient-text'
+                    } text-[1.15rem] sm:text-[1.35rem] font-bold uppercase tracking-[0.14em]`}
+                    style={{
+                      fontFamily: 'var(--font-royal)',
+                      animationDelay: prefersReducedMotion ? undefined : '0.92s',
+                    }}
+                  >
+                    {agastya.name}
+                  </p>
+                </motion.div>
+              </div>
+            </div>
+          </motion.div>
         </div>
-
-        {/* 4. SPECIAL INVITATION FROM AGASTYA */}
-        <motion.div
-          ref={agastyaRef}
-          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 22, scale: 0.96 }}
-          animate={agastyaInView ? { opacity: 1, y: 0, scale: 1 } : undefined}
-          transition={{ duration: prefersReducedMotion ? 0.25 : 0.8, ease: ROYAL_EASE }}
-          className="relative mx-auto w-full max-w-md overflow-hidden rounded-xl border border-[#C6A15B]/60 bg-gradient-to-b from-[#164E4A]/55 via-[#1B2E2D]/70 to-[#280A13]/90 px-6 py-7 text-center shadow-[0_14px_40px_rgba(0,0,0,0.55)] backdrop-blur-sm"
-        >
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={agastyaInView ? { opacity: 1 } : undefined}
-            transition={{ duration: 0.4, delay: prefersReducedMotion ? 0 : 0.2 }}
-          >
-            <CornerFiligree position="top-left" className="absolute left-1.5 top-1.5 h-4 w-4 opacity-75" />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={agastyaInView ? { opacity: 1 } : undefined}
-            transition={{ duration: 0.4, delay: prefersReducedMotion ? 0 : 0.28 }}
-          >
-            <CornerFiligree position="top-right" className="absolute right-1.5 top-1.5 h-4 w-4 opacity-75" />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={agastyaInView ? { opacity: 1 } : undefined}
-            transition={{ duration: 0.4, delay: prefersReducedMotion ? 0 : 0.36 }}
-          >
-            <CornerFiligree position="bottom-left" className="absolute bottom-1.5 left-1.5 h-4 w-4 opacity-75" />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={agastyaInView ? { opacity: 1 } : undefined}
-            transition={{ duration: 0.4, delay: prefersReducedMotion ? 0 : 0.44 }}
-          >
-            <CornerFiligree position="bottom-right" className="absolute bottom-1.5 right-1.5 h-4 w-4 opacity-75" />
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={agastyaInView ? { opacity: 1 } : undefined}
-            transition={{ duration: prefersReducedMotion ? 0.2 : 0.6, delay: 0.36, ease: ROYAL_EASE }}
-            lang={isMarathi ? 'mr' : 'en'}
-            className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E9D4A5]"
-            style={{
-              fontFamily: isMarathi
-                ? 'var(--font-marathi-body)'
-                : 'var(--font-royal)',
-            }}
-          >
-            {isMarathi ? agastya.eyebrowMr : agastya.eyebrowEn}
-          </motion.p>
-
-          <motion.p
-            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
-            animate={agastyaInView ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: prefersReducedMotion ? 0.2 : 0.7, delay: 0.5, ease: ROYAL_EASE }}
-            lang="mr"
-            className="mt-3 text-base sm:text-lg leading-relaxed text-[#F5EBDD]"
-            style={{ fontFamily: 'var(--font-marathi-body)' }}
-          >
-            {agastya.message}
-          </motion.p>
-
-          <GoldDivider isInView={agastyaInView} className="my-4 max-w-[120px]" />
-
-          {/* Masked Reveal + Metallic Gold Light Sweep for Agastya Kahalkar */}
-          <div className="overflow-hidden py-0.5">
-            <motion.p
-              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: '100%' }}
-              animate={agastyaInView ? { opacity: 1, y: '0%' } : undefined}
-              transition={{ duration: prefersReducedMotion ? 0.25 : 0.8, delay: 0.72, ease: ROYAL_EASE }}
-              className={`${
-                !prefersReducedMotion && agastyaInView
-                  ? 'royal-gold-sweep-text'
-                  : 'royal-gold-gradient-text'
-              } text-lg sm:text-xl font-semibold tracking-wider`}
-              style={{
-                fontFamily: 'var(--font-royal)',
-                animationDelay: prefersReducedMotion ? undefined : '0.92s',
-              }}
-            >
-              {agastya.name}
-            </motion.p>
-          </div>
-        </motion.div>
 
         {/* 5. SPECIAL NOTE RIBBON */}
         <motion.div

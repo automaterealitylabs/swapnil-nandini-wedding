@@ -2,7 +2,6 @@ import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ROYAL_EASE } from '../animations/royalMotion';
 import { LanguageToggle } from '../components/LanguageToggle';
-import { RosePetals } from '../components/RosePetals';
 import { SunsetLandscape } from '../components/SunsetLandscape';
 import { SunsetSky } from '../components/SunsetSky';
 import { INVITATION_META } from '../data/theme';
@@ -66,18 +65,15 @@ export function SunsetHero({
           className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[56%] bg-gradient-to-b from-[#16070B]/70 via-[#240912]/32 to-transparent"
         />
 
-        {/* Floating Rose Petals (behind main text) */}
-        <RosePetals />
-
         {/* Top-Right EN | मराठी Toggle (absolute on sm+ so it doesn't push names down toward dome) */}
         <div className="relative z-30 flex w-full min-w-0 max-w-7xl items-center justify-end sm:absolute sm:right-8 sm:top-5 sm:w-auto">
           <LanguageToggle language={language} onChange={setLanguage} />
         </div>
 
-        {/* Center-Upper Sky Composition — Only SHUBH VIVAH, Swapnil, &, Nandini */}
+        {/* Center-Upper Sky Composition — Elevated Cleanly Above the Palace Dome */}
         <motion.div
           style={{ y: titleY, opacity: titleOpacity }}
-          className="relative z-20 mx-auto mt-2 sm:mt-0.5 mb-auto flex w-full min-w-0 max-w-4xl flex-col items-center overflow-visible pb-[clamp(7.5rem,24dvh,15rem)] lg:pb-[clamp(10rem,28dvh,16rem)] [@media(max-height:540px)]:pb-20 text-center"
+          className="relative z-20 mx-auto mt-0 sm:-mt-1 mb-auto flex w-full min-w-0 max-w-4xl flex-col items-center overflow-visible pb-[clamp(9.5rem,29dvh,18rem)] lg:pb-[clamp(12.5rem,33dvh,20rem)] [@media(max-height:540px)]:pb-24 text-center"
         >
           {/* 4. SHUBH VIVAH — subtle fade-in after both couple names have settled */}
           <motion.p
@@ -112,7 +108,7 @@ export function SunsetHero({
           {/* 1–3. Dramatically Large Stacked Couple Names — Cinematic Title Sequence */}
           <h1
             aria-label={`${copy.groom} ${copy.ampersand} ${copy.bride}`}
-            className="mt-2 sm:mt-2 flex w-full flex-col items-center overflow-visible drop-shadow-[0_6px_24px_rgba(0,0,0,0.82)]"
+            className="mt-1 sm:mt-1 flex w-full flex-col items-center overflow-visible drop-shadow-[0_6px_24px_rgba(0,0,0,0.82)]"
           >
             {/* 1. Swapnil / स्वप्नील — masked calligraphic reveal + golden light sweep */}
             <motion.span
@@ -146,11 +142,11 @@ export function SunsetHero({
                 !prefersReducedMotion && isRevealed
                   ? 'royal-gold-sweep-text'
                   : 'royal-gold-gradient-text'
-              } inline-block overflow-visible px-6 sm:px-10 py-2 sm:py-3 -my-2 sm:-my-3 font-normal leading-[1.22] ${
+              } inline-block overflow-visible px-6 sm:px-10 py-1.5 sm:py-2 -my-1.5 sm:-my-2 font-normal leading-[1.22] ${
                 isMarathi
-                  ? 'text-[clamp(2.9rem,min(13vw,11.5dvh),6.25rem)]'
-                  : 'text-[clamp(3.6rem,min(18.5vw,12.8dvh),7.75rem)]'
-              } [@media(max-height:540px)]:text-[clamp(2.35rem,6vw,3.3rem)]`}
+                  ? 'text-[clamp(2.7rem,min(12vw,10.5dvh),5.75rem)]'
+                  : 'text-[clamp(3.35rem,min(17vw,11.5dvh),7.1rem)]'
+              } [@media(max-height:540px)]:text-[clamp(2.25rem,5.5vw,3.1rem)]`}
               style={{
                 fontFamily: isMarathi
                   ? 'var(--font-marathi-display)'
@@ -218,11 +214,11 @@ export function SunsetHero({
                 !prefersReducedMotion && isRevealed
                   ? 'royal-gold-sweep-text'
                   : 'royal-gold-gradient-text'
-              } inline-block overflow-visible px-6 sm:px-10 py-2 sm:py-3 -my-2 sm:-my-3 font-normal leading-[1.22] ${
+              } inline-block overflow-visible px-6 sm:px-10 py-1.5 sm:py-2 -my-1.5 sm:-my-2 font-normal leading-[1.22] ${
                 isMarathi
-                  ? 'text-[clamp(2.9rem,min(13vw,11.5dvh),6.25rem)]'
-                  : 'text-[clamp(3.6rem,min(18.5vw,12.8dvh),7.75rem)]'
-              } [@media(max-height:540px)]:text-[clamp(2.35rem,6vw,3.3rem)]`}
+                  ? 'text-[clamp(2.7rem,min(12vw,10.5dvh),5.75rem)]'
+                  : 'text-[clamp(3.35rem,min(17vw,11.5dvh),7.1rem)]'
+              } [@media(max-height:540px)]:text-[clamp(2.25rem,5.5vw,3.1rem)]`}
               style={{
                 fontFamily: isMarathi
                   ? 'var(--font-marathi-display)'
@@ -246,10 +242,12 @@ export function SunsetHero({
           }}
           className="relative z-20 flex flex-col items-center pt-1"
         >
-          <button
+          <motion.button
             type="button"
             onClick={handleScrollToNext}
-            className="group inline-flex min-h-[44px] cursor-pointer flex-col items-center gap-1 rounded-full border border-[#C6A15B]/45 bg-[#160D0E]/55 px-5 py-1.5 text-center backdrop-blur-sm transition-all duration-300 hover:border-[#E9D4A5]/85 hover:bg-[#280A13]/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D4A5]"
+            whileHover={prefersReducedMotion ? undefined : { scale: 1.03, y: -1 }}
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+            className="group inline-flex min-h-[44px] cursor-pointer flex-col items-center gap-1 rounded-full border border-[#C6A15B]/50 bg-[#160D0E]/60 px-5 py-1.5 text-center shadow-[0_6px_22px_rgba(0,0,0,0.45)] backdrop-blur-sm transition-all duration-300 hover:border-[#E9D4A5]/90 hover:bg-[#280A13]/80 hover:shadow-[0_0_20px_rgba(233,212,165,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D4A5]"
           >
             <span
               lang={isMarathi ? 'mr' : 'en'}
@@ -266,8 +264,12 @@ export function SunsetHero({
               aria-hidden="true"
               viewBox="0 0 20 20"
               fill="none"
-              animate={prefersReducedMotion ? undefined : { y: [0, 3, 0] }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+              animate={
+                prefersReducedMotion
+                  ? undefined
+                  : { y: [0, 4, 0], opacity: [0.75, 1, 0.75] }
+              }
+              transition={{ duration: 2.0, repeat: Infinity, ease: 'easeInOut' }}
               className="h-3.5 w-3.5 text-[#E9D4A5] drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]"
             >
               <path
@@ -278,7 +280,7 @@ export function SunsetHero({
                 strokeLinejoin="round"
               />
             </motion.svg>
-          </button>
+          </motion.button>
         </motion.div>
       </section>
     </motion.div>

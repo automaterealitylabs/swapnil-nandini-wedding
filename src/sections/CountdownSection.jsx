@@ -29,18 +29,18 @@ export function CountdownSection({ language = 'en', onLanguageChange }) {
     >
       <SectionBackdrop
         src="images/backgrounds/bg-countdown.webp"
-        scrimClassName="bg-[#160D0E]/45"
+        scrimClassName="bg-[#160D0E]/38"
       />
 
       {/* Subtle Warm Golden Atmosphere Behind Countdown */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(circle_at_50%_42%,rgba(233,212,165,0.12)_0%,transparent_62%)]"
+        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(circle_at_50%_42%,rgba(233,212,165,0.14)_0%,transparent_64%)]"
       />
 
       <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center text-center">
         {onLanguageChange && (
-          <div className="mb-6 flex w-full justify-end">
+          <div className="mb-5 sm:mb-6 flex w-full justify-end">
             <LanguageToggle language={language} onChange={onLanguageChange} />
           </div>
         )}
@@ -87,18 +87,23 @@ export function CountdownSection({ language = 'en', onLanguageChange }) {
           </motion.h2>
         </div>
 
-        <GoldDivider isInView={sectionInView} className="my-5 max-w-[180px]" />
+        <GoldDivider isInView={sectionInView} className="my-4 sm:my-5 max-w-[190px]" />
 
         {/* Four Royal Arch Countdown Units */}
         <CountdownTimer
           targetIso={INVITATION_META.countdown.targetIsoIst}
           copy={copy}
           isMarathi={isMarathi}
+          isInView={sectionInView}
         />
 
         {/* Scratch-to-Reveal Invitation Card */}
-        <div className="mt-10 sm:mt-14 w-full">
-          <ScratchCard copy={copy} isMarathi={isMarathi} />
+        <div className="mt-9 sm:mt-12 w-full">
+          <ScratchCard
+            copy={copy}
+            isMarathi={isMarathi}
+            isInView={sectionInView}
+          />
         </div>
       </div>
     </section>

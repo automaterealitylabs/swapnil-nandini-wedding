@@ -4,6 +4,7 @@ import { ROYAL_EASE } from '../animations/royalMotion';
 import { CornerFiligree, GoldDivider } from '../components/Ornaments';
 import { SectionBackdrop } from '../components/SectionBackdrop';
 import { INVITATION_META } from '../data/theme';
+import { useIsDesktop } from '../hooks/useIsDesktop';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 function EventOrnament({ id }) {
@@ -39,9 +40,18 @@ function EventOrnament({ id }) {
   );
 }
 
-function EventCard({ item, copy, isMarathi, prefersReducedMotion, baseDelay }) {
+function EventCard({
+  item,
+  copy,
+  isMarathi,
+  prefersReducedMotion,
+  baseDelay,
+  controlledInView,
+}) {
   const cardRef = useRef(null);
-  const isInView = useInView(cardRef, { once: true, amount: 0.15 });
+  const localInView = useInView(cardRef, { once: true, amount: 0.2 });
+  const isInView =
+    typeof controlledInView === 'boolean' ? controlledInView : localInView;
   const isVivah = item.id === 'vivah';
 
   const fieldReveal = (offset) =>
@@ -68,14 +78,14 @@ function EventCard({ item, copy, isMarathi, prefersReducedMotion, baseDelay }) {
           ? undefined
           : { y: -4, transition: { duration: 0.28, ease: ROYAL_EASE } }
       }
-      className="relative flex flex-col items-center overflow-hidden rounded-xl border border-[#C6A15B]/55 bg-gradient-to-b from-[#3B101B]/90 via-[#280A13]/92 to-[#1A060B]/95 px-5 py-7 text-center shadow-[0_14px_40px_rgba(0,0,0,0.5)] backdrop-blur-sm transition-colors duration-300 hover:border-[#E9D4A5]/85"
+      className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#C6A15B]/75 bg-gradient-to-b from-[#3E101C]/92 via-[#2A0913]/95 to-[#18050B]/98 p-2 text-center shadow-[0_18px_46px_rgba(0,0,0,0.58),inset_0_1px_0_rgba(245,235,221,0.15)] backdrop-blur-sm transition-colors duration-300 hover:border-[#E9D4A5]/90"
     >
       {/* Progressive Golden Border Highlight SVG */}
       <svg
         aria-hidden="true"
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-1 h-[calc(100%-0.5rem)] w-[calc(100%-0.5rem)]"
+        className="pointer-events-none absolute inset-1.5 h-[calc(100%-0.75rem)] w-[calc(100%-0.75rem)]"
       >
         <motion.rect
           x="0.5"
@@ -86,134 +96,158 @@ function EventCard({ item, copy, isMarathi, prefersReducedMotion, baseDelay }) {
           fill="none"
           stroke="#E9D4A5"
           strokeOpacity="0.4"
-          strokeWidth="0.45"
+          strokeWidth="0.4"
           initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0.25 }}
           animate={isInView ? { pathLength: 1, opacity: 1 } : undefined}
           transition={{ duration: prefersReducedMotion ? 0.2 : 0.95, delay: baseDelay + 0.14, ease: ROYAL_EASE }}
         />
       </svg>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={isInView ? { opacity: 1 } : undefined}
-        transition={{ duration: 0.45, delay: prefersReducedMotion ? 0 : baseDelay + 0.24 }}
-      >
-        <CornerFiligree position="top-left" className="absolute left-1.5 top-1.5 h-4 w-4 opacity-70" />
-        <CornerFiligree position="top-right" className="absolute right-1.5 top-1.5 h-4 w-4 opacity-70" />
-        <CornerFiligree position="bottom-left" className="absolute bottom-1.5 left-1.5 h-4 w-4 opacity-70" />
-        <CornerFiligree position="bottom-right" className="absolute bottom-1.5 right-1.5 h-4 w-4 opacity-70" />
-      </motion.div>
-
-      <motion.div
-        initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.72 }}
-        animate={isInView ? { opacity: 1, scale: 1 } : undefined}
-        transition={{ duration: prefersReducedMotion ? 0.2 : 0.65, delay: baseDelay + 0.3, ease: ROYAL_EASE }}
-      >
-        <EventOrnament id={item.id} />
-      </motion.div>
-
-      <div className="mt-3 overflow-hidden py-0.5">
-        <motion.h3
-          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: '100%' }}
-          animate={isInView ? { opacity: 1, y: '0%' } : undefined}
-          transition={{ duration: prefersReducedMotion ? 0.25 : 0.7, delay: baseDelay + 0.42, ease: ROYAL_EASE }}
-          lang={isMarathi ? 'mr' : 'en'}
-          className="royal-gold-gradient-text text-xl sm:text-[1.35rem] font-bold tracking-wide"
-          style={{
-            fontFamily: isMarathi
-              ? 'var(--font-marathi-display)'
-              : 'var(--font-royal)',
-          }}
+      {/* Inner Double-Line Royal Programme Frame */}
+      <div className="relative flex flex-1 flex-col items-center justify-between rounded-xl border border-[#E9D4A5]/32 px-5 py-7 sm:px-7 sm:py-8">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={isInView ? { opacity: 1 } : undefined}
+          transition={{ duration: 0.45, delay: prefersReducedMotion ? 0 : baseDelay + 0.24 }}
         >
-          {item.title}
-        </motion.h3>
-      </div>
-
-      <GoldDivider isInView={isInView} className="my-3.5 max-w-[110px]" />
-
-      <dl className="flex w-full flex-col gap-2.5 text-sm sm:text-base">
-        {item.date && (
-          <motion.div {...fieldReveal(0.58)}>
-            <dt className="text-[11px] uppercase tracking-[0.2em] text-[#C6A15B]">
-              {copy.dateLabel}
-            </dt>
-            <dd
-              lang={isMarathi ? 'mr' : 'en'}
-              className={`mt-0.5 font-medium ${
-                isVivah ? 'font-semibold text-[#E9D4A5]' : 'text-[#F5EBDD]'
-              }`}
-              style={{
-                fontFamily: isMarathi
-                  ? 'var(--font-marathi-body)'
-                  : 'var(--font-serif-elegant)',
-              }}
-            >
-              {item.date}
-            </dd>
-          </motion.div>
-        )}
-
-        {item.tithi && (
-          <motion.div {...fieldReveal(0.7)}>
-            <dt className="text-[11px] uppercase tracking-[0.2em] text-[#C6A15B]">
-              {copy.tithiLabel}
-            </dt>
-            <dd
-              lang={isMarathi ? 'mr' : 'en'}
-              className="mt-0.5 font-medium text-[#E9D4A5]"
-              style={{
-                fontFamily: isMarathi
-                  ? 'var(--font-marathi-body)'
-                  : 'var(--font-serif-elegant)',
-              }}
-            >
-              {item.tithi}
-            </dd>
-          </motion.div>
-        )}
-
-        {item.time && (
-          <motion.div {...fieldReveal(0.82)}>
-            <dt className="text-[11px] uppercase tracking-[0.2em] text-[#C6A15B]">
-              {copy.timeLabel}
-            </dt>
-            <dd
-              lang={isMarathi ? 'mr' : 'en'}
-              className={`mt-0.5 ${
-                isVivah
-                  ? 'text-base sm:text-lg font-bold tracking-wide text-[#E9D4A5]'
-                  : 'font-medium text-[#F5EBDD]'
-              }`}
-              style={{
-                fontFamily: isMarathi
-                  ? 'var(--font-marathi-body)'
-                  : isVivah
-                    ? 'var(--font-royal)'
-                    : 'var(--font-serif-elegant)',
-              }}
-            >
-              {item.time}
-            </dd>
-          </motion.div>
-        )}
-
-        <motion.div {...fieldReveal(isVivah ? 0.94 : 0.72)}>
-          <dt className="text-[11px] uppercase tracking-[0.2em] text-[#C6A15B]">
-            {copy.venueLabel}
-          </dt>
-          <dd
-            lang={isMarathi ? 'mr' : 'en'}
-            className="mt-0.5 text-xs sm:text-sm leading-relaxed text-[#F5EBDD]/85"
-            style={{
-              fontFamily: isMarathi
-                ? 'var(--font-marathi-body)'
-                : 'var(--font-serif-elegant)',
-            }}
-          >
-            {item.venue}
-          </dd>
+          <CornerFiligree position="top-left" className="absolute left-1.5 top-1.5 h-4 w-4 opacity-80" />
+          <CornerFiligree position="top-right" className="absolute right-1.5 top-1.5 h-4 w-4 opacity-80" />
+          <CornerFiligree position="bottom-left" className="absolute bottom-1.5 left-1.5 h-4 w-4 opacity-80" />
+          <CornerFiligree position="bottom-right" className="absolute bottom-1.5 right-1.5 h-4 w-4 opacity-80" />
         </motion.div>
-      </dl>
+
+        <div className="flex flex-col items-center">
+          <motion.div
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.72 }}
+            animate={isInView ? { opacity: 1, scale: 1 } : undefined}
+            transition={{ duration: prefersReducedMotion ? 0.2 : 0.65, delay: baseDelay + 0.3, ease: ROYAL_EASE }}
+          >
+            <EventOrnament id={item.id} />
+          </motion.div>
+
+          <div className="mt-3.5 overflow-hidden py-0.5">
+            <motion.h3
+              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: '100%' }}
+              animate={isInView ? { opacity: 1, y: '0%' } : undefined}
+              transition={{ duration: prefersReducedMotion ? 0.25 : 0.7, delay: baseDelay + 0.42, ease: ROYAL_EASE }}
+              lang={isMarathi ? 'mr' : 'en'}
+              className={`royal-gold-gradient-text text-[1.35rem] sm:text-[1.55rem] font-bold ${
+                isMarathi ? 'tracking-wide' : 'uppercase tracking-[0.08em]'
+              }`}
+              style={{
+                fontFamily: isMarathi
+                  ? 'var(--font-marathi-display)'
+                  : 'var(--font-royal)',
+              }}
+            >
+              {item.title}
+            </motion.h3>
+          </div>
+
+          <GoldDivider isInView={isInView} className="my-4 max-w-[130px]" />
+        </div>
+
+        <dl className="flex w-full flex-col items-center gap-3 text-sm sm:text-base">
+          {item.date && (
+            <motion.div {...fieldReveal(0.58)}>
+              <dt
+                className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#C6A15B]"
+                style={{ fontFamily: isMarathi ? 'var(--font-marathi-body)' : 'var(--font-royal)' }}
+              >
+                {copy.dateLabel}
+              </dt>
+              <dd
+                lang={isMarathi ? 'mr' : 'en'}
+                className={`mt-0.5 text-base sm:text-[1.08rem] font-semibold ${
+                  isVivah ? 'text-[#E9D4A5]' : 'text-[#F5EBDD]'
+                }`}
+                style={{
+                  fontFamily: isMarathi
+                    ? 'var(--font-marathi-body)'
+                    : 'var(--font-serif-elegant)',
+                }}
+              >
+                {item.date}
+              </dd>
+            </motion.div>
+          )}
+
+          {item.tithi && (
+            <motion.div {...fieldReveal(0.7)}>
+              <dt
+                className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#C6A15B]"
+                style={{ fontFamily: isMarathi ? 'var(--font-marathi-body)' : 'var(--font-royal)' }}
+              >
+                {copy.tithiLabel}
+              </dt>
+              <dd
+                lang={isMarathi ? 'mr' : 'en'}
+                className="mt-0.5 font-medium text-[#E9D4A5]"
+                style={{
+                  fontFamily: isMarathi
+                    ? 'var(--font-marathi-body)'
+                    : 'var(--font-serif-elegant)',
+                }}
+              >
+                {item.tithi}
+              </dd>
+            </motion.div>
+          )}
+
+          {item.time && (
+            <motion.div {...fieldReveal(0.82)}>
+              <dt
+                className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#C6A15B]"
+                style={{ fontFamily: isMarathi ? 'var(--font-marathi-body)' : 'var(--font-royal)' }}
+              >
+                {copy.timeLabel}
+              </dt>
+              <dd
+                lang={isMarathi ? 'mr' : 'en'}
+                className={`mt-0.5 ${
+                  isVivah
+                    ? 'text-[1.15rem] sm:text-xl font-bold tracking-wider text-[#E9D4A5]'
+                    : 'font-medium text-[#F5EBDD]'
+                }`}
+                style={{
+                  fontFamily: isMarathi
+                    ? 'var(--font-marathi-body)'
+                    : isVivah
+                      ? 'var(--font-royal)'
+                      : 'var(--font-serif-elegant)',
+                }}
+              >
+                {item.time}
+              </dd>
+            </motion.div>
+          )}
+
+          <span
+            aria-hidden="true"
+            className="my-0.5 h-px w-16 bg-gradient-to-r from-transparent via-[#C6A15B]/35 to-transparent"
+          />
+
+          <motion.div {...fieldReveal(isVivah ? 0.94 : 0.72)}>
+            <dt
+              className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#C6A15B]/90"
+              style={{ fontFamily: isMarathi ? 'var(--font-marathi-body)' : 'var(--font-royal)' }}
+            >
+              {copy.venueLabel}
+            </dt>
+            <dd
+              lang={isMarathi ? 'mr' : 'en'}
+              className="mt-0.5 break-words text-xs sm:text-[13.5px] leading-relaxed text-[#F5EBDD]/85"
+              style={{
+                fontFamily: isMarathi
+                  ? 'var(--font-marathi-body)'
+                  : 'var(--font-serif-elegant)',
+              }}
+            >
+              {item.venue}
+            </dd>
+          </motion.div>
+        </dl>
+      </div>
     </motion.article>
   );
 }
@@ -225,7 +259,8 @@ function EventCard({ item, copy, isMarathi, prefersReducedMotion, baseDelay }) {
  */
 export function EventSection({ language = 'en' }) {
   const sectionRef = useRef(null);
-  const sectionInView = useInView(sectionRef, { once: true, amount: 0.18 });
+  const sectionInView = useInView(sectionRef, { once: true, amount: 0.2 });
+  const isDesktop = useIsDesktop();
   const prefersReducedMotion = usePrefersReducedMotion();
   const isMarathi = language === 'mr';
   const copy = INVITATION_META.events[language];
@@ -239,13 +274,13 @@ export function EventSection({ language = 'en' }) {
     >
       <SectionBackdrop
         src="images/backgrounds/bg-events.webp"
-        scrimClassName="bg-[#160D0E]/45"
+        scrimClassName="bg-[#160D0E]/40"
       />
 
       {/* Warm Golden Lantern Atmosphere */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(circle_at_50%_35%,rgba(233,212,165,0.1)_0%,transparent_60%)]"
+        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(circle_at_50%_35%,rgba(233,212,165,0.12)_0%,transparent_62%)]"
       />
 
       <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center text-center">
@@ -333,7 +368,7 @@ export function EventSection({ language = 'en' }) {
           />
         </div>
 
-        <div className="mx-auto mt-4 grid w-full max-w-3xl grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mx-auto mt-4 grid w-full max-w-4xl grid-cols-1 items-stretch gap-6 md:grid-cols-2 md:gap-8">
           {copy.items.map((item, idx) => (
             <EventCard
               key={item.id}
@@ -341,7 +376,8 @@ export function EventSection({ language = 'en' }) {
               copy={copy}
               isMarathi={isMarathi}
               prefersReducedMotion={prefersReducedMotion}
-              baseDelay={idx * 0.35}
+              baseDelay={isDesktop ? 0.22 + idx * 0.36 : 0.08}
+              controlledInView={isDesktop ? sectionInView : undefined}
             />
           ))}
         </div>

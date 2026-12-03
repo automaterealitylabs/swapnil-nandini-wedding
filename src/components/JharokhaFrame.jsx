@@ -16,12 +16,21 @@ export function JharokhaFrame({
 
   const shutterTransition = prefersReducedMotion
     ? { duration: 0.25, ease: 'easeOut' }
-    : { duration: 1.0, delay: baseDelay + 0.12, ease: ROYAL_EASE };
+    : { duration: 1.0, delay: baseDelay + 0.18, ease: ROYAL_EASE };
 
   return (
-    <div className="relative mx-auto w-full max-w-[290px] sm:max-w-[320px]">
+    <motion.div
+      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.96 }}
+      animate={isInView ? { opacity: 1, y: 0, scale: 1 } : undefined}
+      transition={{
+        duration: prefersReducedMotion ? 0.25 : 0.75,
+        delay: prefersReducedMotion ? 0 : baseDelay,
+        ease: ROYAL_EASE,
+      }}
+      className="relative mx-auto w-full max-w-[280px] sm:max-w-[310px]"
+    >
       {/* Carved Sandstone & Antique Gold Jharokha Outer Structure */}
-      <div className="relative aspect-[360/440] w-full overflow-hidden rounded-t-[130px] rounded-b-lg border-2 border-[#C6A15B]/75 bg-[#1E070D] p-2.5 shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
+      <div className="relative aspect-[360/440] w-full overflow-hidden rounded-t-[130px] rounded-b-lg border-2 border-[#C6A15B]/80 bg-[#1E070D] p-2.5 shadow-[0_22px_54px_rgba(0,0,0,0.68)]">
         {/* Sandstone & Gold Cusped Arch SVG Overlay */}
         <svg
           aria-hidden="true"
@@ -53,8 +62,8 @@ export function JharokhaFrame({
             initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0.3 }}
             animate={isInView ? { pathLength: 1, opacity: 1 } : undefined}
             transition={{
-              duration: prefersReducedMotion ? 0.2 : 1.2,
-              delay: prefersReducedMotion ? 0 : baseDelay,
+              duration: prefersReducedMotion ? 0.2 : 1.15,
+              delay: prefersReducedMotion ? 0 : baseDelay + 0.12,
               ease: ROYAL_EASE,
             }}
           />
@@ -70,8 +79,8 @@ export function JharokhaFrame({
                Q 338 118 338 160
                L 338 420 Z"
             stroke="#C6A15B"
-            strokeWidth="1.2"
-            strokeOpacity="0.65"
+            strokeWidth="1.25"
+            strokeOpacity="0.72"
           />
 
           {/* Top apex lotus finial */}
@@ -142,6 +151,6 @@ export function JharokhaFrame({
         aria-hidden="true"
         className="mx-auto h-3 w-[92%] rounded-b-md border-x border-b border-[#C6A15B]/55 bg-gradient-to-b from-[#C4935E]/80 to-[#7A4F28]/90 shadow-md"
       />
-    </div>
+    </motion.div>
   );
 }

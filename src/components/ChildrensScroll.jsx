@@ -52,13 +52,13 @@ export function ChildrensScroll({ data, isMarathi }) {
       </div>
 
       {/* Royal Scroll Body */}
-      <div className="relative mx-3 overflow-hidden border-x-2 border-[#C6A15B]/65 bg-gradient-to-b from-[#350E18]/95 via-[#280A12]/95 to-[#350E18]/95 px-5 py-7 sm:px-8 sm:py-9 text-center shadow-[0_18px_50px_rgba(0,0,0,0.6)]">
+      <div className="relative mx-3 overflow-hidden border-x-2 border-[#C6A15B]/75 bg-gradient-to-b from-[#3B101C]/95 via-[#280912]/97 to-[#360E18]/95 px-4 py-7 sm:px-8 sm:py-9 text-center shadow-[0_20px_54px_rgba(0,0,0,0.62)]">
         {/* Progressive Golden Outer Border SVG */}
         <svg
           aria-hidden="true"
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-1.5 h-[calc(100%-0.75rem)] w-[calc(100%-0.75rem)]"
+          className="pointer-events-none absolute inset-2 h-[calc(100%-1rem)] w-[calc(100%-1rem)]"
         >
           <motion.rect
             x="0.5"
@@ -68,7 +68,7 @@ export function ChildrensScroll({ data, isMarathi }) {
             rx="1"
             fill="none"
             stroke="#E9D4A5"
-            strokeOpacity="0.45"
+            strokeOpacity="0.48"
             strokeWidth="0.4"
             initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0.3 }}
             animate={isInView ? { pathLength: 1, opacity: 1 } : undefined}
@@ -131,7 +131,7 @@ export function ChildrensScroll({ data, isMarathi }) {
             animate={isInView ? { opacity: 1 } : undefined}
             transition={{ duration: prefersReducedMotion ? 0.2 : 0.6, delay: 0.45, ease: ROYAL_EASE }}
             lang={isMarathi ? 'mr' : 'en'}
-            className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.24em] text-[#C6A15B]"
+            className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.26em] text-[#E9D4A5]/85"
             style={{
               fontFamily: isMarathi
                 ? 'var(--font-marathi-body)'
@@ -142,20 +142,20 @@ export function ChildrensScroll({ data, isMarathi }) {
           </motion.p>
 
           {/* Masked Marathi Heading Reveal */}
-          <div className="mt-2 overflow-hidden py-0.5">
+          <div className="mt-2.5 overflow-hidden py-0.5">
             <motion.h3
               initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: '100%' }}
               animate={isInView ? { opacity: 1, y: '0%' } : undefined}
               transition={{ duration: prefersReducedMotion ? 0.25 : 0.75, delay: 0.56, ease: ROYAL_EASE }}
               lang="mr"
-              className="royal-gold-gradient-text text-xl sm:text-2xl font-bold leading-snug"
+              className="royal-gold-gradient-text text-[1.42rem] sm:text-[1.72rem] font-bold leading-snug tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]"
               style={{ fontFamily: 'var(--font-marathi-display)' }}
             >
               {data.heading}
             </motion.h3>
           </div>
 
-          <GoldDivider isInView={isInView} className="my-4 max-w-[160px]" />
+          <GoldDivider isInView={isInView} className="my-4 sm:my-5 max-w-[175px]" />
 
           {/* Sequential Royal Name Badges (Row 1 -> Row 2 -> Final Centered) */}
           <motion.ul
@@ -173,7 +173,7 @@ export function ChildrensScroll({ data, isMarathi }) {
                     ? undefined
                     : { y: -2, transition: { duration: 0.2, ease: ROYAL_EASE } }
                 }
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#C6A15B]/55 bg-[#164E4A]/45 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-[#F5EBDD] shadow-sm transition-colors duration-300 hover:border-[#E9D4A5]/85"
+                className="inline-flex min-w-[104px] sm:min-w-[116px] items-center justify-center gap-1.5 rounded-full border border-[#C6A15B]/65 bg-gradient-to-b from-[#164E4A]/70 via-[#113C39]/80 to-[#0C2B29]/90 px-4 py-2 text-[13px] sm:text-[14.5px] font-medium tracking-wide text-[#F5EBDD] shadow-[0_6px_16px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(233,212,165,0.2)] transition-colors duration-300 hover:border-[#E9D4A5]/90"
                 style={{ fontFamily: 'var(--font-serif-elegant)' }}
               >
                 <span aria-hidden="true" className="text-[10px] text-[#E9D4A5]">

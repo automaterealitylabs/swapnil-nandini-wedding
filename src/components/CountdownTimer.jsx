@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useInView } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ROYAL_EASE,
   createStaggerContainer,
@@ -29,9 +29,7 @@ function padTwo(value) {
  * Four royal Mughal-arch countdown units (Days, Hours, Minutes, Seconds)
  * locked to 14 December 2026, 6:30 PM IST (Asia/Kolkata).
  */
-export function CountdownTimer({ targetIso, copy, isMarathi }) {
-  const timerRef = useRef(null);
-  const timerInView = useInView(timerRef, { once: true, amount: 0.25 });
+export function CountdownTimer({ targetIso, copy, isMarathi, isInView = false }) {
   const prefersReducedMotion = usePrefersReducedMotion();
   const targetMs = Date.parse(targetIso);
   const [remaining, setRemaining] = useState(() => getRemainingTime(targetMs));
@@ -50,27 +48,27 @@ export function CountdownTimer({ targetIso, copy, isMarathi }) {
     { key: 'seconds', value: padTwo(remaining.seconds), label: copy.units.seconds },
   ];
 
-  const containerVariants = createStaggerContainer(prefersReducedMotion, 0.14, 0.25);
+  const containerVariants = createStaggerContainer(prefersReducedMotion, 0.14, 0.42);
   const itemVariants = {
     hidden: prefersReducedMotion
       ? { opacity: 0 }
-      : { opacity: 0, y: 22, scale: 0.94 },
+      : { opacity: 0, y: 20, scale: 0.94 },
     visible: {
       opacity: 1,
       y: 0,
       scale: 1,
       transition: prefersReducedMotion
         ? { duration: 0.2 }
-        : { duration: 0.7, ease: ROYAL_EASE },
+        : { duration: 0.65, ease: ROYAL_EASE },
     },
   };
 
   return (
-    <div ref={timerRef} className="w-full max-w-2xl mx-auto">
+    <div className="w-full max-w-2xl mx-auto">
       <motion.div
         variants={containerVariants}
         initial="hidden"
-        animate={timerInView ? 'visible' : 'hidden'}
+        animate={isInView ? 'visible' : 'hidden'}
         className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5"
       >
         {units.map((unit) => (
@@ -78,21 +76,21 @@ export function CountdownTimer({ targetIso, copy, isMarathi }) {
             key={unit.key}
             variants={itemVariants}
             whileHover={prefersReducedMotion ? undefined : { y: -3 }}
-            className="relative flex flex-col items-center justify-center rounded-t-[44px] sm:rounded-t-[54px] rounded-b-lg border border-[#C6A15B]/55 bg-gradient-to-b from-[#3B101B]/95 via-[#2B0A13]/95 to-[#1A060B]/98 px-3 pt-6 pb-4 sm:px-4 sm:pt-7 sm:pb-5 shadow-[0_12px_30px_rgba(0,0,0,0.45)] transition-colors hover:border-[#E9D4A5]/80"
+            className="relative flex min-h-[108px] sm:min-h-[128px] flex-col items-center justify-center rounded-t-[40px] sm:rounded-t-[50px] rounded-b-xl border border-[#C6A15B]/65 bg-gradient-to-b from-[#3B101B]/95 via-[#2B0A13]/95 to-[#1A060B]/98 px-3 pt-7 pb-5 sm:px-5 sm:pt-8 sm:pb-6 shadow-[0_14px_34px_rgba(0,0,0,0.5)] transition-colors hover:border-[#E9D4A5]/85"
           >
             {/* Inner subtle gold arch outline */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-1.5 rounded-t-[38px] sm:rounded-t-[48px] rounded-b-md border border-[#E9D4A5]/25"
+              className="pointer-events-none absolute inset-1.5 rounded-t-[34px] sm:rounded-t-[44px] rounded-b-lg border border-[#E9D4A5]/30"
             />
 
             {/* Top arch finial dot */}
             <span
               aria-hidden="true"
-              className="absolute top-2.5 h-1.5 w-1.5 rounded-full bg-[#E9D4A5]/80"
+              className="absolute top-2.5 h-1.5 w-1.5 rounded-full bg-[#E9D4A5]/85"
             />
 
-            <div className="relative z-10 flex h-10 sm:h-12 items-center justify-center overflow-hidden">
+            <div className="relative z-10 flex h-11 sm:h-14 items-center justify-center overflow-hidden">
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span
                   key={unit.value}
@@ -100,7 +98,7 @@ export function CountdownTimer({ targetIso, copy, isMarathi }) {
                   animate={{ y: 0, opacity: 1 }}
                   exit={prefersReducedMotion ? undefined : { y: 12, opacity: 0 }}
                   transition={{ duration: 0.28, ease: 'easeOut' }}
-                  className="inline-block tabular-nums text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-none royal-gold-gradient-text"
+                  className="inline-block tabular-nums text-[2.1rem] sm:text-[2.65rem] lg:text-[3rem] font-bold leading-none royal-gold-gradient-text"
                   style={{ fontFamily: 'var(--font-royal)' }}
                 >
                   {unit.value}
@@ -110,7 +108,7 @@ export function CountdownTimer({ targetIso, copy, isMarathi }) {
 
             <span
               lang={isMarathi ? 'mr' : 'en'}
-              className="relative z-10 mt-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#E9D4A5]/90"
+              className="relative z-10 mt-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#E9D4A5]"
               style={{
                 fontFamily: isMarathi
                   ? 'var(--font-marathi-body)'

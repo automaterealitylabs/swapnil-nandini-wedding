@@ -356,16 +356,16 @@ export const INVITATION_META = {
     en: {
       eyebrow: 'HEARTFELT WISHES',
       heading: 'Blessings for the Couple',
-      emptyTitle: 'Be the first to share a blessing',
+      emptyTitle: 'BE THE FIRST TO BLESS THE COUPLE',
       emptySubtitle:
-        'Your warm wishes for Swapnil & Nandini will appear here once submitted above.',
+        'Your love, blessings and heartfelt wishes will make our celebration even more special.',
     },
     mr: {
       eyebrow: 'मंगल शुभेच्छा',
       heading: 'नवदांपत्यास शुभाशीर्वाद',
-      emptyTitle: 'प्रथम शुभाशीर्वाद देणारे व्हा',
+      emptyTitle: 'तुमच्या शुभेच्छांनी आमचा आनंद द्विगुणित करा!',
       emptySubtitle:
-        'आपण वर पाठवलेले शुभाशीर्वाद आणि सदिच्छा येथे प्रदर्शित केल्या जातील.',
+        'स्वप्नील आणि नंदिनी यांना तुमच्या प्रेमळ शुभेच्छा व आशीर्वाद द्या.',
     },
   },
   footer: {

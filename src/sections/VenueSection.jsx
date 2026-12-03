@@ -44,7 +44,7 @@ export function VenueSection({ language = 'en' }) {
           animate={sectionInView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ duration: prefersReducedMotion ? 0.2 : 0.7, delay: 0.08, ease: ROYAL_EASE }}
           lang={isMarathi ? 'mr' : 'en'}
-          className="text-[clamp(0.65rem,1.4vw,0.82rem)] font-semibold uppercase tracking-[0.28em] text-[#E9D4A5]/85"
+          className="text-[clamp(0.7rem,1.4vw,0.85rem)] font-semibold uppercase tracking-[0.34em] text-[#E9D4A5]/90"
           style={{
             fontFamily: isMarathi
               ? 'var(--font-marathi-body)'
@@ -54,7 +54,7 @@ export function VenueSection({ language = 'en' }) {
           {copy.eyebrow}
         </motion.p>
 
-        <div className="mt-2 overflow-hidden py-0.5">
+        <div className="mt-2.5 overflow-hidden py-0.5">
           <motion.h2
             initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: '100%' }}
             animate={sectionInView ? { opacity: 1, y: '0%' } : undefined}
@@ -68,7 +68,7 @@ export function VenueSection({ language = 'en' }) {
               !prefersReducedMotion && sectionInView
                 ? 'royal-gold-sweep-text'
                 : 'royal-gold-gradient-text'
-            } text-[clamp(1.5rem,4vw,2.5rem)] font-bold tracking-wider`}
+            } text-[clamp(1.75rem,4.4vw,2.85rem)] font-bold tracking-[0.06em] drop-shadow-[0_4px_18px_rgba(0,0,0,0.55)]`}
             style={{
               fontFamily: isMarathi
                 ? 'var(--font-marathi-display)'
@@ -80,7 +80,7 @@ export function VenueSection({ language = 'en' }) {
           </motion.h2>
         </div>
 
-        <GoldDivider isInView={sectionInView} className="my-5 max-w-[180px]" />
+        <GoldDivider isInView={sectionInView} className="my-6 max-w-[220px]" />
 
         {/* Royal Venue Card */}
         <motion.div
@@ -88,30 +88,13 @@ export function VenueSection({ language = 'en' }) {
           initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.96 }}
           animate={cardInView ? { opacity: 1, y: 0, scale: 1 } : undefined}
           transition={{ duration: prefersReducedMotion ? 0.25 : 0.8, ease: ROYAL_EASE }}
-          className="relative w-full overflow-hidden rounded-2xl border border-[#C6A15B]/60 bg-gradient-to-b from-[#3B101B]/90 via-[#280A13]/92 to-[#1A060B]/96 px-5 py-8 sm:px-10 sm:py-10 shadow-[0_20px_55px_rgba(0,0,0,0.6)] backdrop-blur-sm"
+          className="relative w-full overflow-hidden rounded-2xl border border-[#C6A15B]/75 bg-gradient-to-b from-[#3E0F1C]/94 via-[#270912]/96 to-[#16050A]/98 px-4 py-7 sm:px-9 sm:py-10 md:px-12 md:py-12 shadow-[0_24px_65px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(233,212,165,0.22)] backdrop-blur-sm"
         >
-          {/* Progressive Golden Border Highlight SVG */}
-          <svg
+          {/* Inner Antique-Gold Double-Border Frame */}
+          <div
             aria-hidden="true"
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-1.5 h-[calc(100%-0.75rem)] w-[calc(100%-0.75rem)]"
-          >
-            <motion.rect
-              x="0.5"
-              y="0.5"
-              width="99"
-              height="99"
-              rx="2"
-              fill="none"
-              stroke="#E9D4A5"
-              strokeOpacity="0.38"
-              strokeWidth="0.35"
-              initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0.25 }}
-              animate={cardInView ? { pathLength: 1, opacity: 1 } : undefined}
-              transition={{ duration: prefersReducedMotion ? 0.2 : 1.0, delay: 0.14, ease: ROYAL_EASE }}
-            />
-          </svg>
+            className="pointer-events-none absolute inset-2 sm:inset-3 rounded-xl border border-[#C6A15B]/40 shadow-[inset_0_0_24px_rgba(0,0,0,0.35)]"
+          />
 
           {/* Subtle one-shot metallic gold reflection */}
           {cardInView && !prefersReducedMotion && (
@@ -128,29 +111,33 @@ export function VenueSection({ language = 'en' }) {
             initial={{ opacity: 0 }}
             animate={cardInView ? { opacity: 1 } : undefined}
             transition={{ duration: 0.4, delay: prefersReducedMotion ? 0 : 0.22 }}
+            className="pointer-events-none absolute left-3 top-3 sm:left-4 sm:top-4 z-10"
           >
-            <CornerFiligree position="top-left" className="absolute left-2 top-2 h-5 w-5 opacity-75" />
+            <CornerFiligree position="top-left" className="!h-7 !w-7 sm:!h-8 sm:!w-8 opacity-85" />
           </motion.div>
           <motion.div
             initial={{ opacity: 0 }}
             animate={cardInView ? { opacity: 1 } : undefined}
             transition={{ duration: 0.4, delay: prefersReducedMotion ? 0 : 0.3 }}
+            className="pointer-events-none absolute right-3 top-3 sm:right-4 sm:top-4 z-10"
           >
-            <CornerFiligree position="top-right" className="absolute right-2 top-2 h-5 w-5 opacity-75" />
+            <CornerFiligree position="top-right" className="!h-7 !w-7 sm:!h-8 sm:!w-8 opacity-85" />
           </motion.div>
           <motion.div
             initial={{ opacity: 0 }}
             animate={cardInView ? { opacity: 1 } : undefined}
             transition={{ duration: 0.4, delay: prefersReducedMotion ? 0 : 0.38 }}
+            className="pointer-events-none absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-10"
           >
-            <CornerFiligree position="bottom-left" className="absolute bottom-2 left-2 h-5 w-5 opacity-75" />
+            <CornerFiligree position="bottom-left" className="!h-7 !w-7 sm:!h-8 sm:!w-8 opacity-85" />
           </motion.div>
           <motion.div
             initial={{ opacity: 0 }}
             animate={cardInView ? { opacity: 1 } : undefined}
             transition={{ duration: 0.4, delay: prefersReducedMotion ? 0 : 0.46 }}
+            className="pointer-events-none absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-10"
           >
-            <CornerFiligree position="bottom-right" className="absolute bottom-2 right-2 h-5 w-5 opacity-75" />
+            <CornerFiligree position="bottom-right" className="!h-7 !w-7 sm:!h-8 sm:!w-8 opacity-85" />
           </motion.div>
 
           <div className="relative z-10 flex flex-col items-center">
@@ -158,8 +145,19 @@ export function VenueSection({ language = 'en' }) {
               initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.72 }}
               animate={cardInView ? { opacity: 1, scale: 1 } : undefined}
               transition={{ duration: prefersReducedMotion ? 0.2 : 0.65, delay: 0.32, ease: ROYAL_EASE }}
+              className="mb-3.5 flex items-center justify-center gap-3"
             >
-              <PeacockMotif className="mb-3 h-12 w-12" />
+              <span
+                aria-hidden="true"
+                className="hidden sm:block h-px w-12 bg-gradient-to-r from-transparent to-[#C6A15B]/60"
+              />
+              <div className="relative flex h-14 w-14 items-center justify-center rounded-full border border-[#C6A15B]/45 bg-[#1B070C]/75 shadow-[0_4px_16px_rgba(0,0,0,0.45),inset_0_0_12px_rgba(233,212,165,0.12)]">
+                <PeacockMotif className="h-10 w-10" />
+              </div>
+              <span
+                aria-hidden="true"
+                className="hidden sm:block h-px w-12 bg-gradient-to-l from-transparent to-[#C6A15B]/60"
+              />
             </motion.div>
 
             <div className="overflow-hidden py-0.5">
@@ -168,7 +166,9 @@ export function VenueSection({ language = 'en' }) {
                 animate={cardInView ? { opacity: 1, y: '0%' } : undefined}
                 transition={{ duration: prefersReducedMotion ? 0.25 : 0.75, delay: 0.44, ease: ROYAL_EASE }}
                 lang={isMarathi ? 'mr' : 'en'}
-                className="royal-gold-gradient-text text-2xl sm:text-3xl font-bold tracking-wide"
+                className={`royal-gold-gradient-text text-[clamp(1.55rem,3.9vw,2.55rem)] font-bold leading-tight tracking-[0.07em] drop-shadow-[0_3px_14px_rgba(0,0,0,0.55)] ${
+                  isMarathi ? '' : 'uppercase'
+                }`}
                 style={{
                   fontFamily: isMarathi
                     ? 'var(--font-marathi-display)'
@@ -179,12 +179,19 @@ export function VenueSection({ language = 'en' }) {
               </motion.h3>
             </div>
 
+            {/* Subtle Venue Name Ornamental Hairline */}
+            <div aria-hidden="true" className="my-3.5 flex items-center justify-center gap-2.5">
+              <span className="h-px w-10 sm:w-14 bg-gradient-to-r from-transparent to-[#C6A15B]/65" />
+              <span className="h-1.5 w-1.5 rotate-45 border border-[#E9D4A5]/80 bg-[#C6A15B]/50" />
+              <span className="h-px w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#C6A15B]/65" />
+            </div>
+
             <motion.p
               initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
               animate={cardInView ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: prefersReducedMotion ? 0.2 : 0.65, delay: 0.6, ease: ROYAL_EASE }}
               lang={isMarathi ? 'mr' : 'en'}
-              className="mt-2.5 max-w-xl text-sm sm:text-base leading-relaxed text-[#F5EBDD]/90"
+              className="max-w-xl px-2 text-[0.95rem] sm:text-[1.0625rem] md:text-[1.125rem] font-medium leading-[1.7] tracking-[0.015em] text-[#FAF2E6]/95"
               style={{
                 fontFamily: isMarathi
                   ? 'var(--font-marathi-body)'
@@ -194,7 +201,7 @@ export function VenueSection({ language = 'en' }) {
               {copy.address}
             </motion.p>
 
-            {/* Query-Based Map Embed — Masked Scale & Fade Reveal */}
+            {/* Query-Based Map Embed — Gold-Framed Presentation */}
             <motion.div
               initial={
                 prefersReducedMotion
@@ -202,7 +209,7 @@ export function VenueSection({ language = 'en' }) {
                   : {
                       opacity: 0,
                       scale: 0.96,
-                      clipPath: 'inset(6% 4% 6% 4% round 12px)',
+                      clipPath: 'inset(6% 4% 6% 4% round 16px)',
                     }
               }
               animate={
@@ -210,24 +217,26 @@ export function VenueSection({ language = 'en' }) {
                   ? {
                       opacity: 1,
                       scale: 1,
-                      clipPath: 'inset(0% 0% 0% 0% round 12px)',
+                      clipPath: 'inset(0% 0% 0% 0% round 16px)',
                     }
                   : undefined
               }
               transition={{ duration: prefersReducedMotion ? 0.25 : 0.9, delay: 0.75, ease: ROYAL_EASE }}
-              className="mt-6 w-full overflow-hidden rounded-xl border border-[#C6A15B]/45 bg-[#160D0E] shadow-inner"
+              className="mt-7 sm:mt-8 w-full rounded-2xl border border-[#C6A15B]/65 bg-gradient-to-b from-[#2B0B14] to-[#14060A] p-1.5 sm:p-2 shadow-[0_16px_40px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(233,212,165,0.2)]"
             >
-              <iframe
-                title={copy.name}
-                src={INVITATION_META.venue.mapsEmbedUrl}
-                loading="lazy"
-                sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-56 sm:h-72 w-full border-0"
-              />
+              <div className="w-full overflow-hidden rounded-xl border border-[#C6A15B]/35 bg-[#160D0E]">
+                <iframe
+                  title={copy.name}
+                  src={INVITATION_META.venue.mapsEmbedUrl}
+                  loading="lazy"
+                  sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="block h-56 sm:h-72 md:h-[340px] lg:h-[380px] w-full border-0"
+                />
+              </div>
             </motion.div>
 
-            {/* Prominent Get Directions Link — Reveals After Map */}
+            {/* Prominent Get Directions Link — Deep Emerald & Antique Gold */}
             <motion.a
               href={INVITATION_META.venue.mapsQueryUrl}
               target="_blank"
@@ -235,9 +244,9 @@ export function VenueSection({ language = 'en' }) {
               initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
               animate={cardInView ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: prefersReducedMotion ? 0.2 : 0.65, delay: 1.02, ease: ROYAL_EASE }}
-              whileHover={prefersReducedMotion ? undefined : { scale: 1.04, y: -2 }}
-              whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
-              className="group mt-6 inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full border border-[#C6A15B]/85 bg-[#164E4A]/70 px-7 py-3 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#E9D4A5] shadow-[0_8px_28px_rgba(0,0,0,0.55)] transition-all duration-300 hover:border-[#E9D4A5] hover:bg-[#164E4A]/90 hover:shadow-[0_0_24px_rgba(233,212,165,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D4A5]"
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.02, y: -1 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+              className="group mt-7 sm:mt-8 inline-flex min-h-[52px] w-full sm:w-auto sm:min-w-[248px] items-center justify-center gap-3 rounded-full border border-[#C6A15B]/80 bg-gradient-to-b from-[#0E3F39] via-[#0A2F2A] to-[#07221E] px-8 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-[#F5E6C8] shadow-[0_10px_28px_rgba(0,0,0,0.58),inset_0_1px_0_rgba(233,212,165,0.22)] transition-all duration-300 hover:border-[#E9D4A5] hover:from-[#134F48] hover:to-[#092B26] hover:text-[#FFF7E6] hover:shadow-[0_12px_30px_rgba(0,0,0,0.62),0_0_20px_rgba(233,212,165,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D4A5]"
               style={{
                 fontFamily: isMarathi
                   ? 'var(--font-marathi-body)'
@@ -249,12 +258,12 @@ export function VenueSection({ language = 'en' }) {
                 aria-hidden="true"
                 viewBox="0 0 20 20"
                 fill="none"
-                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="h-4 w-4 shrink-0 text-[#E9D4A5] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               >
                 <path
-                  d="M5 15L15 5M15 5H7M15 5V13"
+                  d="M4.5 15.5L15.5 4.5M15.5 4.5H7.5M15.5 4.5V12.5"
                   stroke="currentColor"
-                  strokeWidth="1.6"
+                  strokeWidth="1.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />

@@ -93,8 +93,8 @@ export function App() {
     ).matches;
     const sunsetImg = new Image();
     sunsetImg.src = isWide
-      ? '/images/sunset-palace-landscape.webp'
-      : '/images/sunset-palace-portrait.webp';
+      ? 'images/sunset-palace-landscape.webp'
+      : 'images/sunset-palace-portrait.webp';
 
     const entryDurationMs = prefersReducedMotion ? 350 : 2250;
     openTimerRef.current = window.setTimeout(() => {

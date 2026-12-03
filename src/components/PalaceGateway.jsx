@@ -6,9 +6,9 @@ import { RoyalDoor } from './RoyalDoor';
 import { RoyalEntranceButton } from './RoyalEntranceButton';
 
 const DESKTOP_CONFIG = {
-  gatewaySrc: '/images/palace-gateway-landscape.webp',
-  leftDoorSrc: '/images/door-landscape-left.webp',
-  rightDoorSrc: '/images/door-landscape-right.webp',
+  gatewaySrc: 'images/palace-gateway-landscape.webp',
+  leftDoorSrc: 'images/door-landscape-left.webp',
+  rightDoorSrc: 'images/door-landscape-right.webp',
   alt: 'Monumental Indian palace courtyard with sandstone columns, teal floral arch, peacocks, and central wooden doors',
   stageClass: 'relative h-dvh min-w-full aspect-[1376/768] shrink-0',
   transformOrigin: '50% 77%',
@@ -28,9 +28,9 @@ const DESKTOP_CONFIG = {
 };
 
 const MOBILE_CONFIG = {
-  gatewaySrc: '/images/palace-gateway-portrait.webp',
-  leftDoorSrc: '/images/door-portrait-left.webp',
-  rightDoorSrc: '/images/door-portrait-right.webp',
+  gatewaySrc: 'images/palace-gateway-portrait.webp',
+  leftDoorSrc: 'images/door-portrait-left.webp',
+  rightDoorSrc: 'images/door-portrait-right.webp',
   alt: 'Royal Indian palace gateway with sculpted peacocks and carved wooden doors',
   stageClass: 'relative h-dvh aspect-[768/1376] shrink-0',
   transformOrigin: '50% 68%',

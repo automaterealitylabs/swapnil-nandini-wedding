@@ -45,7 +45,7 @@ export function WishesWall({ language = 'en', responses = [] }) {
       className="relative w-full max-w-full overflow-hidden royal-velvet-bg px-4 py-14 sm:px-8 sm:py-20"
     >
       <SectionBackdrop
-        src="/images/backgrounds/bg-wishes.webp"
+        src="images/backgrounds/bg-wishes.webp"
         scrimClassName="bg-[#160D0E]/48"
       />
 

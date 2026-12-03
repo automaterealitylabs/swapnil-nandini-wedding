@@ -31,7 +31,7 @@ export function FamilySection({ language = 'en' }) {
       className="relative w-full max-w-full overflow-hidden royal-velvet-bg px-4 py-14 sm:px-8 sm:py-20"
     >
       <SectionBackdrop
-        src="/images/backgrounds/bg-family.webp"
+        src="images/backgrounds/bg-family.webp"
         scrimClassName="bg-[#160D0E]/52"
       />
 

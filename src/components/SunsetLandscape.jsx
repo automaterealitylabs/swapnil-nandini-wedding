@@ -40,10 +40,10 @@ export function SunsetLandscape({ palaceY }) {
         >
           <source
             media="(min-width: 768px) and (orientation: landscape), (min-width: 1024px)"
-            srcSet="/images/sunset-palace-landscape.webp"
+            srcSet="images/sunset-palace-landscape.webp"
           />
           <img
-            src="/images/sunset-palace-portrait.webp"
+            src="images/sunset-palace-portrait.webp"
             alt=""
             decoding="async"
             draggable={false}

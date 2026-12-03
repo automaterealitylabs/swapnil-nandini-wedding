@@ -29,7 +29,7 @@ export function FooterSection({ language = 'en' }) {
   return (
     <footer className="relative w-full max-w-full overflow-hidden border-t border-[#C6A15B]/35 bg-[#12080A] px-4 py-12 sm:px-8 sm:py-16 text-center">
       <SectionBackdrop
-        src="/images/backgrounds/bg-footer.webp"
+        src="images/backgrounds/bg-footer.webp"
         objectPosition="object-bottom"
         scrimClassName="bg-[#12080A]/58"
       />

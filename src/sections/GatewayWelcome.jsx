@@ -33,7 +33,7 @@ export function GatewayWelcome({ textRevealReady = true, onEnterInvitation }) {
     >
       {/* Continuous Palace Interior Backdrop */}
       <img
-        src="/images/palace-interior.webp"
+        src="images/palace-interior.webp"
         alt=""
         draggable={false}
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center select-none"

@@ -8,7 +8,7 @@ export const ROYAL_EASE = [0.22, 1, 0.36, 1];
 
 export const ROYAL_VIEWPORT = {
   once: true,
-  amount: 0.2,
+  amount: 0.12,
 };
 
 export function createFadeIn(prefersReducedMotion, delay = 0, duration = 0.65) {

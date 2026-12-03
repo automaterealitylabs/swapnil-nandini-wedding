@@ -1,10 +1,12 @@
 import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { useIsDesktop } from '../hooks/useIsDesktop';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 /**
  * Reusable lazy-loaded palace background layer with subtle scroll-linked
- * parallax depth, smooth top/bottom edge blends, and a balanced readability scrim.
+ * parallax depth (gentler on mobile for 60fps performance), smooth top/bottom
+ * edge blends, and a balanced readability scrim.
  */
 export function SectionBackdrop({
   src,
@@ -12,16 +14,15 @@ export function SectionBackdrop({
   scrimClassName = 'bg-[#160D0E]/50',
 }) {
   const backdropRef = useRef(null);
+  const isDesktop = useIsDesktop();
   const prefersReducedMotion = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({
     target: backdropRef,
     offset: ['start end', 'end start'],
   });
-  const y = useTransform(
-    scrollYProgress,
-    [0, 1],
-    prefersReducedMotion ? [0, 0] : [-20, 20],
-  );
+  const travel = prefersReducedMotion ? 0 : isDesktop ? 26 : 8;
+  const rawY = useTransform(scrollYProgress, [0, 1], [-travel, travel]);
+  const y = useSpring(rawY, { stiffness: 110, damping: 26, mass: 0.4 });
 
   return (
     <div

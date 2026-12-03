@@ -11,6 +11,7 @@ import { SunsetLandscape } from '../components/SunsetLandscape';
 import { SunsetSky } from '../components/SunsetSky';
 import { INVITATION_META } from '../data/theme';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { smoothScrollToId } from '../utils/smoothScroll';
 
 /**
  * Milestone 3 (Final Typography & Composition Refinement):
@@ -40,13 +41,7 @@ export function SunsetHero({ language: controlledLanguage, onLanguageChange }) {
   const isMarathi = language === 'mr';
 
   const handleScrollToNext = () => {
-    const target = document.getElementById('countdown-anchor');
-    if (target) {
-      target.scrollIntoView({
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
-        block: 'start',
-      });
-    }
+    smoothScrollToId('countdown-anchor', prefersReducedMotion);
   };
 
   return (

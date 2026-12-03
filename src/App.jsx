@@ -1,6 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { AudioToggle } from './components/AudioToggle';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
 import { GatewaySection } from './sections/GatewaySection';
 import { getStoredResponses } from './services/rsvpService';
@@ -10,6 +11,7 @@ import {
   startRoyalAmbience,
   stopRoyalAmbience,
 } from './utils/royalAudio';
+import { initSmoothScroll } from './utils/smoothScroll';
 
 const loadSunsetHero = () =>
   import('./sections/SunsetHero').then((m) => ({ default: m.SunsetHero }));
@@ -168,18 +170,25 @@ export function App() {
   const showGateway = gateState === 'closed' || gateState === 'opening';
   const showInvitation = gateState === 'opening' || gateState === 'invitation';
 
+  useEffect(() => {
+    if (gateState !== 'invitation') return undefined;
+    return initSmoothScroll(prefersReducedMotion);
+  }, [gateState, prefersReducedMotion]);
+
   return (
     <MotionConfig reducedMotion="user">
       <main
-        className={`w-full overflow-x-hidden bg-[#160D0E] ${
+        className={`w-full overflow-x-clip bg-[#160D0E] ${
           showGateway ? 'h-dvh overflow-y-hidden' : 'min-h-dvh'
         }`}
       >
+        {gateState === 'invitation' && <ScrollProgressBar />}
+
         {showInvitation && (
           <Suspense
             fallback={<div className="min-h-dvh w-full bg-[#160D0E]" />}
           >
-            <div className="w-full overflow-x-hidden bg-[#160D0E]">
+            <div className="w-full overflow-x-clip bg-[#160D0E]">
               <SunsetHero
                 language={language}
                 onLanguageChange={setLanguage}

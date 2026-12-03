@@ -8,6 +8,7 @@ import { GoldDivider, PeacockMotif } from '../components/Ornaments';
 import { SectionBackdrop } from '../components/SectionBackdrop';
 import { INVITATION_META } from '../data/theme';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { smoothScrollToTop } from '../utils/smoothScroll';
 
 /**
  * Milestone 8C: Final Wedding Footer.
@@ -20,10 +21,7 @@ export function FooterSection({ language = 'en' }) {
   const copy = INVITATION_META.footer[language];
 
   const handleBackToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
-    });
+    smoothScrollToTop(prefersReducedMotion);
   };
 
   return (

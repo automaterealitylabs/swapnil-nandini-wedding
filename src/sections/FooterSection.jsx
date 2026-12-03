@@ -15,7 +15,7 @@ import { smoothScrollToTop } from '../utils/smoothScroll';
  */
 export function FooterSection({ language = 'en' }) {
   const footerRef = useRef(null);
-  const isInView = useInView(footerRef, { once: true, amount: 0.18 });
+  const isInView = useInView(footerRef, { once: true, amount: 0.2 });
   const prefersReducedMotion = usePrefersReducedMotion();
   const isMarathi = language === 'mr';
   const copy = INVITATION_META.footer[language];
@@ -27,7 +27,7 @@ export function FooterSection({ language = 'en' }) {
   return (
     <footer
       ref={footerRef}
-      className="relative w-full max-w-full overflow-hidden border-t border-[#C6A15B]/35 bg-[#12080A] px-4 py-12 sm:px-8 sm:py-16 text-center"
+      className="relative w-full max-w-full overflow-hidden border-t border-[#C6A15B]/45 bg-[#12080A] px-4 pt-20 pb-16 sm:px-8 sm:pt-28 sm:pb-24 text-center"
     >
       {/* Subtle Slow Cinematic Zoom-Out Palace Backdrop */}
       <motion.div
@@ -40,34 +40,44 @@ export function FooterSection({ language = 'en' }) {
         <SectionBackdrop
           src="images/backgrounds/bg-footer.webp"
           objectPosition="object-bottom"
-          scrimClassName="bg-[#12080A]/54"
+          scrimClassName="bg-gradient-to-b from-[#16060A]/76 via-[#120609]/44 to-[#0B0406]/58"
         />
       </motion.div>
 
       {/* Warm Golden Architectural Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(circle_at_50%_42%,rgba(233,212,165,0.12)_0%,transparent_60%)]"
+        className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(ellipse_at_50%_38%,rgba(233,212,165,0.16)_0%,rgba(198,161,91,0.06)_36%,transparent_70%)]"
       />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-2xl flex-col items-center">
-        {/* Central Peacock Ornament with Delicate Gold Reflection */}
+      <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center">
+        {/* Central Peacock Emblem with Royal Crest Framing */}
         <motion.div
           initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.72 }}
           animate={isInView ? { opacity: 1, scale: 1 } : undefined}
           transition={{ duration: prefersReducedMotion ? 0.2 : 0.7, delay: 0.12, ease: ROYAL_EASE }}
-          className="relative mb-3 overflow-hidden rounded-full p-1"
+          className="mb-5 sm:mb-7 flex items-center justify-center gap-3.5"
         >
-          <PeacockMotif className="h-12 w-12" />
-          {isInView && !prefersReducedMotion && (
-            <motion.div
-              aria-hidden="true"
-              initial={{ x: '-130%' }}
-              animate={{ x: '230%' }}
-              transition={{ duration: 1.1, delay: 0.4, ease: 'easeInOut' }}
-              className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-[#E9D4A5]/25 to-transparent"
-            />
-          )}
+          <span
+            aria-hidden="true"
+            className="h-px w-10 sm:w-20 bg-gradient-to-r from-transparent to-[#C6A15B]/70"
+          />
+          <div className="relative flex h-[72px] w-[72px] sm:h-20 sm:w-20 items-center justify-center overflow-hidden rounded-full border border-[#C6A15B]/55 bg-[#1B070C]/80 p-2 shadow-[0_6px_22px_rgba(0,0,0,0.55),inset_0_0_16px_rgba(233,212,165,0.15)]">
+            <PeacockMotif className="h-11 w-11 sm:h-12 sm:w-12" />
+            {isInView && !prefersReducedMotion && (
+              <motion.div
+                aria-hidden="true"
+                initial={{ x: '-130%' }}
+                animate={{ x: '230%' }}
+                transition={{ duration: 1.1, delay: 0.4, ease: 'easeInOut' }}
+                className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-[#E9D4A5]/25 to-transparent"
+              />
+            )}
+          </div>
+          <span
+            aria-hidden="true"
+            className="h-px w-10 sm:w-20 bg-gradient-to-l from-transparent to-[#C6A15B]/70"
+          />
         </motion.div>
 
         {/* 1. शुभविवाह */}
@@ -76,13 +86,13 @@ export function FooterSection({ language = 'en' }) {
           animate={isInView ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: prefersReducedMotion ? 0.2 : 0.65, delay: 0.28, ease: ROYAL_EASE }}
           lang="mr"
-          className="text-sm sm:text-base tracking-wide text-[#E9D4A5]"
+          className="mb-2 sm:mb-3 text-base sm:text-lg font-medium tracking-[0.16em] text-[#E9D4A5]/95"
           style={{ fontFamily: 'var(--font-marathi-display)' }}
         >
           {copy.shubhVivah}
         </motion.p>
 
-        {/* 2. Couple Names — Main Calligraphic Masked Reveal */}
+        {/* 2. Couple Names — Primary Calligraphic Focal Point */}
         <motion.h2
           initial={
             prefersReducedMotion
@@ -110,7 +120,7 @@ export function FooterSection({ language = 'en' }) {
             !prefersReducedMotion && isInView
               ? 'royal-gold-sweep-text'
               : 'royal-gold-gradient-text'
-          } mt-1 inline-block px-6 py-2 -my-1 text-3xl sm:text-5xl font-normal leading-[1.22]`}
+          } my-1 sm:my-3 inline-block max-w-full px-2 sm:px-8 py-2.5 text-[clamp(2.75rem,8.5vw,6rem)] font-normal leading-[1.18] drop-shadow-[0_6px_24px_rgba(0,0,0,0.68)]`}
           style={{
             fontFamily: isMarathi
               ? 'var(--font-marathi-display)'
@@ -121,23 +131,29 @@ export function FooterSection({ language = 'en' }) {
           {copy.couple}
         </motion.h2>
 
-        {/* 3. Wedding Date — Reveals After Couple Names */}
-        <motion.p
+        {/* 3. Wedding Date — Prominent Antique-Gold Date Band */}
+        <motion.div
           initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
           animate={isInView ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: prefersReducedMotion ? 0.2 : 0.7, delay: 1.15, ease: ROYAL_EASE }}
-          lang={isMarathi ? 'mr' : 'en'}
-          className="mt-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.26em] text-[#E9D4A5]/90"
-          style={{
-            fontFamily: isMarathi
-              ? 'var(--font-marathi-body)'
-              : 'var(--font-royal)',
-          }}
+          className="mt-4 sm:mt-5 flex items-center justify-center gap-3.5"
         >
-          {copy.date}
-        </motion.p>
+          <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-[#E9D4A5]/85" />
+          <p
+            lang={isMarathi ? 'mr' : 'en'}
+            className="border-y border-[#C6A15B]/45 px-5 py-2 text-sm sm:text-base font-bold uppercase tracking-[0.3em] text-[#F5E3BC] drop-shadow-[0_2px_8px_rgba(0,0,0,0.55)]"
+            style={{
+              fontFamily: isMarathi
+                ? 'var(--font-marathi-body)'
+                : 'var(--font-royal)',
+            }}
+          >
+            {copy.date}
+          </p>
+          <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-[#E9D4A5]/85" />
+        </motion.div>
 
-        <GoldDivider isInView={isInView} className="my-5 max-w-[160px]" />
+        <GoldDivider isInView={isInView} className="my-8 sm:my-10 max-w-[220px]" />
 
         {/* 4. Closing Messages: Marathi -> English -> Family */}
         <motion.p
@@ -145,7 +161,7 @@ export function FooterSection({ language = 'en' }) {
           animate={isInView ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: prefersReducedMotion ? 0.2 : 0.65, delay: 1.32, ease: ROYAL_EASE }}
           lang="mr"
-          className="text-base sm:text-lg text-[#F5EBDD]/95"
+          className="max-w-xl px-2 text-[1.125rem] sm:text-[1.35rem] font-medium leading-[1.85] tracking-[0.02em] text-[#FFF8ED] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
           style={{ fontFamily: 'var(--font-marathi-body)' }}
         >
           {copy.thankYouMr}
@@ -156,7 +172,7 @@ export function FooterSection({ language = 'en' }) {
           animate={isInView ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: prefersReducedMotion ? 0.2 : 0.65, delay: 1.5, ease: ROYAL_EASE }}
           lang={isMarathi ? 'mr' : 'en'}
-          className="mt-1 text-xs sm:text-sm text-[#F5EBDD]/75"
+          className="mt-2.5 max-w-md px-2 text-sm sm:text-base italic leading-relaxed tracking-[0.04em] text-[#E9D4A5]/90"
           style={{
             fontFamily: isMarathi
               ? 'var(--font-marathi-body)'
@@ -166,20 +182,27 @@ export function FooterSection({ language = 'en' }) {
           {copy.thankYouSub}
         </motion.p>
 
-        <motion.p
+        {/* Royal Family Signature Seal */}
+        <motion.div
           initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
           animate={isInView ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: prefersReducedMotion ? 0.2 : 0.65, delay: 1.68, ease: ROYAL_EASE }}
-          lang={isMarathi ? 'mr' : 'en'}
-          className="mt-4 text-xs sm:text-sm font-semibold tracking-wider text-[#C6A15B]"
-          style={{
-            fontFamily: isMarathi
-              ? 'var(--font-marathi-display)'
-              : 'var(--font-royal)',
-          }}
+          className="mt-6 inline-flex max-w-full items-center justify-center gap-2.5 rounded-full border border-[#C6A15B]/45 bg-[#1D080E]/75 px-5 py-2 shadow-[0_4px_16px_rgba(0,0,0,0.4)]"
         >
-          {copy.familyName}
-        </motion.p>
+          <span aria-hidden="true" className="h-1 w-1 shrink-0 rotate-45 bg-[#C6A15B]/80" />
+          <p
+            lang={isMarathi ? 'mr' : 'en'}
+            className="text-xs sm:text-sm font-semibold tracking-[0.14em] text-[#E9D4A5]"
+            style={{
+              fontFamily: isMarathi
+                ? 'var(--font-marathi-display)'
+                : 'var(--font-royal)',
+            }}
+          >
+            {copy.familyName}
+          </p>
+          <span aria-hidden="true" className="h-1 w-1 shrink-0 rotate-45 bg-[#C6A15B]/80" />
+        </motion.div>
 
         {/* 5. Back to Top Button */}
         <motion.button
@@ -188,9 +211,9 @@ export function FooterSection({ language = 'en' }) {
           initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
           animate={isInView ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: prefersReducedMotion ? 0.2 : 0.65, delay: 1.84, ease: ROYAL_EASE }}
-          whileHover={prefersReducedMotion ? undefined : { scale: 1.04, y: -2 }}
-          whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
-          className="group mt-7 inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[#C6A15B]/60 bg-[#280A13]/85 px-6 py-2 text-xs uppercase tracking-[0.2em] text-[#E9D4A5] shadow-[0_6px_22px_rgba(0,0,0,0.45)] transition-all duration-300 hover:border-[#E9D4A5] hover:bg-[#3B101B] hover:shadow-[0_0_20px_rgba(233,212,165,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D4A5]"
+          whileHover={prefersReducedMotion ? undefined : { scale: 1.03, y: -2 }}
+          whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+          className="group mt-8 inline-flex min-h-[48px] w-full max-w-[240px] sm:w-auto sm:min-w-[210px] cursor-pointer items-center justify-center gap-2.5 rounded-full border border-[#C6A15B]/80 bg-gradient-to-b from-[#3B101B] via-[#260911] to-[#17050A] px-7 py-3 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-[#F4E3BF] shadow-[0_8px_24px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(233,212,165,0.22)] transition-all duration-300 hover:border-[#E9D4A5] hover:from-[#4A1422] hover:to-[#22070F] hover:text-[#FFF7E6] hover:shadow-[0_10px_28px_rgba(0,0,0,0.6),0_0_20px_rgba(233,212,165,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D4A5]"
           style={{
             fontFamily: isMarathi
               ? 'var(--font-marathi-body)'
@@ -201,12 +224,12 @@ export function FooterSection({ language = 'en' }) {
             aria-hidden="true"
             viewBox="0 0 16 16"
             fill="none"
-            className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5"
+            className="h-3.5 w-3.5 shrink-0 text-[#E9D4A5] transition-transform duration-300 group-hover:-translate-y-0.5"
           >
             <path
               d="M8 13V3M8 3L4 7M8 3L12 7"
               stroke="currentColor"
-              strokeWidth="1.5"
+              strokeWidth="1.6"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
@@ -219,7 +242,7 @@ export function FooterSection({ language = 'en' }) {
           animate={isInView ? { opacity: 1 } : undefined}
           transition={{ duration: prefersReducedMotion ? 0.2 : 0.6, delay: 2.0 }}
           lang={isMarathi ? 'mr' : 'en'}
-          className="mt-8 flex flex-col items-center gap-1.5 border-t border-[#C6A15B]/20 pt-4 text-[11px] sm:text-xs tracking-[0.14em] text-[#E9D4A5]/70"
+          className="mt-10 flex w-full flex-col items-center gap-1.5 border-t border-[#C6A15B]/20 pt-5 text-[11px] sm:text-xs tracking-[0.14em] text-[#E9D4A5]/70"
           style={{
             fontFamily: isMarathi
               ? 'var(--font-marathi-body)'

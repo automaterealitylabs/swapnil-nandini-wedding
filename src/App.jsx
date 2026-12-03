@@ -5,6 +5,7 @@ import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
 import { GatewaySection } from './sections/GatewaySection';
 import { getStoredResponses } from './services/rsvpService';
 import {
+  isRoyalAudioPlaying,
   playRoyalChime,
   startRoyalAmbience,
   stopRoyalAmbience,
@@ -63,10 +64,43 @@ export function App() {
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [rsvpResponses] = useState(() => getStoredResponses());
   const openTimerRef = useRef(null);
+  const userMutedRef = useRef(false);
   const prefersReducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
+    let cancelled = false;
+
+    const tryStartMusic = async () => {
+      if (cancelled || userMutedRef.current || isRoyalAudioPlaying()) return;
+      const started = await startRoyalAmbience();
+      if (!cancelled && started) {
+        setIsAudioPlaying(true);
+      }
+    };
+
+    void tryStartMusic();
+
+    const handleFirstInteraction = () => {
+      void tryStartMusic();
+    };
+
+    window.addEventListener('pointerdown', handleFirstInteraction, {
+      capture: true,
+      passive: true,
+    });
+    window.addEventListener('keydown', handleFirstInteraction, {
+      capture: true,
+      passive: true,
+    });
+
     return () => {
+      cancelled = true;
+      window.removeEventListener('pointerdown', handleFirstInteraction, {
+        capture: true,
+      });
+      window.removeEventListener('keydown', handleFirstInteraction, {
+        capture: true,
+      });
       if (openTimerRef.current !== null) {
         window.clearTimeout(openTimerRef.current);
       }
@@ -120,11 +154,14 @@ export function App() {
 
   const handleToggleAudio = useCallback(() => {
     if (isAudioPlaying) {
+      userMutedRef.current = true;
       stopRoyalAmbience();
       setIsAudioPlaying(false);
     } else {
-      const started = startRoyalAmbience();
-      setIsAudioPlaying(started);
+      userMutedRef.current = false;
+      void startRoyalAmbience().then((started) => {
+        setIsAudioPlaying(started);
+      });
     }
   }, [isAudioPlaying]);
 

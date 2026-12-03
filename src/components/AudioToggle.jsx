@@ -11,9 +11,9 @@ export function AudioToggle({ isPlaying, onToggle }) {
       onClick={onToggle}
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
-      aria-label={isPlaying ? 'Mute royal ambience' : 'Play royal ambience'}
+      aria-label={isPlaying ? 'Stop wedding music' : 'Play wedding music'}
       aria-pressed={isPlaying}
-      className="fixed bottom-4 left-4 z-40 inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-[#C6A15B]/70 bg-[#1A060B]/88 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E9D4A5] shadow-[0_6px_24px_rgba(0,0,0,0.65)] backdrop-blur-md transition-colors hover:border-[#E9D4A5] hover:bg-[#2B0A13]/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D4A5]"
+      className="fixed bottom-4 left-4 z-50 inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-[#C6A15B]/70 bg-[#1A060B]/88 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E9D4A5] shadow-[0_6px_24px_rgba(0,0,0,0.65)] backdrop-blur-md transition-colors hover:border-[#E9D4A5] hover:bg-[#2B0A13]/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D4A5]"
       style={{ fontFamily: 'var(--font-royal)' }}
     >
       <span className="relative flex h-4 w-4 items-center justify-center">
@@ -51,7 +51,7 @@ export function AudioToggle({ isPlaying, onToggle }) {
           </svg>
         )}
       </span>
-      <span className="hidden sm:inline">{isPlaying ? 'Sound On' : 'Ambience'}</span>
+      <span className="hidden sm:inline">{isPlaying ? 'Stop Music' : 'Play Music'}</span>
     </motion.button>
   );
 }

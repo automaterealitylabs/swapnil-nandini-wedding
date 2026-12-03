@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
+import { ROYAL_EASE } from '../animations/royalMotion';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { playRoyalChime } from '../utils/royalAudio';
 import { CornerFiligree, GoldDivider } from './Ornaments';
@@ -16,10 +17,12 @@ const REVEAL_THRESHOLD = 0.55;
 export function ScratchCard({ copy, isMarathi }) {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
+  const cardWrapperRef = useRef(null);
   const isDrawingRef = useRef(false);
   const lastPointRef = useRef(null);
   const strokeCountRef = useRef(0);
 
+  const isInView = useInView(cardWrapperRef, { once: true, amount: 0.18 });
   const [isRevealed, setIsRevealed] = useState(false);
   const [hasScratched, setHasScratched] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -88,17 +91,7 @@ export function ScratchCard({ copy, isMarathi }) {
       ctx.closePath();
       ctx.fill();
     });
-
-    // Display ONLY "SCRATCH TO REVEAL" (or Marathi equivalent) before scratching
-    ctx.fillStyle = '#2B0A13';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    const fontSize = rect.width < 360 ? 13 : 15;
-    ctx.font = isMarathi
-      ? `600 ${fontSize}px "Noto Serif Devanagari", serif`
-      : `700 ${fontSize}px "Cinzel Decorative", Georgia, serif`;
-    ctx.fillText(copy.scratchLabel, rect.width / 2, rect.height / 2, rect.width - 56);
-  }, [copy.scratchLabel, isMarathi]);
+  }, []);
 
   useEffect(() => {
     if (isRevealed) {
@@ -184,6 +177,7 @@ export function ScratchCard({ copy, isMarathi }) {
 
   const handlePointerDown = (event) => {
     if (isRevealed) return;
+    event.preventDefault?.();
     event.currentTarget.setPointerCapture?.(event.pointerId);
     isDrawingRef.current = true;
     setHasScratched(true);
@@ -222,11 +216,35 @@ export function ScratchCard({ copy, isMarathi }) {
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-[min(100%,420px)] sm:max-w-[500px] lg:max-w-[520px] flex-col items-center">
+    <motion.div
+      ref={cardWrapperRef}
+      initial={
+        prefersReducedMotion
+          ? { opacity: 0 }
+          : {
+              opacity: 0,
+              y: 24,
+              scale: 0.94,
+              clipPath: 'inset(6% 4% 6% 4% round 12px)',
+            }
+      }
+      animate={
+        isInView
+          ? {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              clipPath: 'inset(0% 0% 0% 0% round 12px)',
+            }
+          : undefined
+      }
+      transition={{ duration: prefersReducedMotion ? 0.25 : 0.9, delay: 0.15, ease: ROYAL_EASE }}
+      className="mx-auto flex w-full max-w-[min(100%,420px)] sm:max-w-[500px] lg:max-w-[520px] flex-col items-center"
+    >
       {/* Interactive Scratch Container */}
       <div
         ref={containerRef}
-        className="relative w-full aspect-[16/8.5] sm:aspect-[16/9] min-h-[160px] sm:min-h-[240px] overflow-hidden rounded-xl border border-[#C6A15B]/75 bg-gradient-to-b from-[#3B101B] via-[#2A0912] to-[#1A060B] p-1.5 shadow-[0_18px_48px_rgba(0,0,0,0.65)] select-none"
+        className="relative w-full aspect-[16/8.5] sm:aspect-[16/9] min-h-[160px] sm:min-h-[240px] overflow-hidden rounded-xl border border-[#C6A15B]/75 bg-gradient-to-b from-[#3B101B] via-[#2A0912] to-[#1A060B] p-1.5 shadow-[0_18px_48px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(245,235,221,0.2)] select-none"
       >
         {/* Inner Double-Line Gold Frame for Revealed Royal Card */}
         <motion.div
@@ -240,36 +258,15 @@ export function ScratchCard({ copy, isMarathi }) {
           transition={{ duration: prefersReducedMotion ? 0.2 : 0.55, ease: 'easeOut' }}
           className="relative z-10 flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-lg border border-[#E9D4A5]/35 px-4 py-3 sm:py-4 text-center"
         >
-          {/* One-shot subtle gold shimmer sweep & celebratory sparkles upon reveal */}
+          {/* One-shot subtle gold shimmer sweep upon reveal */}
           {isRevealed && !prefersReducedMotion && (
-            <>
-              <motion.div
-                aria-hidden="true"
-                initial={{ x: '-120%' }}
-                animate={{ x: '220%' }}
-                transition={{ duration: 1.25, ease: 'easeInOut' }}
-                className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-[#E9D4A5]/22 to-transparent"
-              />
-              {Array.from({ length: 10 }, (_, idx) => {
-                const angle = (idx / 10) * Math.PI * 2;
-                const dist = 62 + (idx % 3) * 24;
-                return (
-                  <motion.span
-                    key={idx}
-                    aria-hidden="true"
-                    initial={{ opacity: 0.95, scale: 0.4, x: 0, y: 0 }}
-                    animate={{
-                      opacity: 0,
-                      scale: 1.1,
-                      x: Math.cos(angle) * dist,
-                      y: Math.sin(angle) * (dist * 0.55),
-                    }}
-                    transition={{ duration: 1.15, delay: idx * 0.03, ease: 'easeOut' }}
-                    className="pointer-events-none absolute left-1/2 top-1/2 h-1.5 w-1.5 rounded-full bg-[#E9D4A5] shadow-[0_0_8px_#E9D4A5]"
-                  />
-                );
-              })}
-            </>
+            <motion.div
+              aria-hidden="true"
+              initial={{ x: '-120%' }}
+              animate={{ x: '220%' }}
+              transition={{ duration: 1.25, ease: 'easeInOut' }}
+              className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-[#E9D4A5]/22 to-transparent"
+            />
           )}
 
           <CornerFiligree position="top-left" className="absolute left-1.5 top-1.5 h-5 w-5 opacity-80" />
@@ -329,6 +326,33 @@ export function ScratchCard({ copy, isMarathi }) {
           }`}
         />
 
+        {/* "SCRATCH TO REVEAL" Label — fades in after card settles, hides on scratch/reveal */}
+        {!isRevealed && !hasScratched && (
+          <motion.div
+            aria-hidden="true"
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
+            animate={isInView ? { opacity: 1, y: 0 } : undefined}
+            transition={{
+              duration: prefersReducedMotion ? 0.15 : 0.6,
+              delay: prefersReducedMotion ? 0 : 0.85,
+              ease: ROYAL_EASE,
+            }}
+            className="pointer-events-none absolute inset-0 z-25 flex items-center justify-center px-6 text-center"
+          >
+            <span
+              lang={isMarathi ? 'mr' : 'en'}
+              className="text-[13px] sm:text-[15px] font-bold uppercase tracking-[0.2em] text-[#2B0A13]"
+              style={{
+                fontFamily: isMarathi
+                  ? 'var(--font-marathi-body)'
+                  : 'var(--font-royal)',
+              }}
+            >
+              {copy.scratchLabel}
+            </span>
+          </motion.div>
+        )}
+
         {/* Subtle CSS Gold Shimmer on Unscratched Foil */}
         {!isRevealed && !hasScratched && !prefersReducedMotion && (
           <div
@@ -343,10 +367,12 @@ export function ScratchCard({ copy, isMarathi }) {
       {/* Accessible Controls: Reveal Date & Replay Scratch */}
       <div className="mt-4 flex items-center justify-center gap-4">
         {!isRevealed && (
-          <button
+          <motion.button
             type="button"
             onClick={() => setIsRevealed(true)}
-            className="cursor-pointer rounded-full border border-[#C6A15B]/50 bg-[#2A0A13]/85 px-5 py-2 text-[11px] uppercase tracking-[0.18em] text-[#E9D4A5]/95 transition-colors hover:border-[#E9D4A5] hover:text-[#F5EBDD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D4A5]"
+            whileHover={prefersReducedMotion ? undefined : { scale: 1.03, y: -1 }}
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+            className="cursor-pointer rounded-full border border-[#C6A15B]/60 bg-[#2A0A13]/85 px-5 py-2 text-[11px] uppercase tracking-[0.18em] text-[#E9D4A5]/95 shadow-[0_6px_20px_rgba(0,0,0,0.4)] transition-all duration-300 hover:border-[#E9D4A5] hover:text-[#F5EBDD] hover:shadow-[0_0_20px_rgba(233,212,165,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D4A5]"
             style={{
               fontFamily: isMarathi
                 ? 'var(--font-marathi-body)'
@@ -354,13 +380,15 @@ export function ScratchCard({ copy, isMarathi }) {
             }}
           >
             {copy.revealFallback}
-          </button>
+          </motion.button>
         )}
 
         {(isRevealed || hasScratched) && (
-          <button
+          <motion.button
             type="button"
             onClick={handleReplay}
+            whileHover={prefersReducedMotion ? undefined : { scale: 1.03, y: -1 }}
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
             className="cursor-pointer rounded-full border border-[#C6A15B]/60 bg-[#164E4A]/60 px-5 py-2 text-[11px] uppercase tracking-[0.18em] text-[#E9D4A5] transition-colors hover:border-[#E9D4A5] hover:bg-[#164E4A]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D4A5]"
             style={{
               fontFamily: isMarathi
@@ -369,9 +397,9 @@ export function ScratchCard({ copy, isMarathi }) {
             }}
           >
             {copy.replayLabel}
-          </button>
+          </motion.button>
         )}
       </div>
-    </div>
+    </motion.div>
   );
 }

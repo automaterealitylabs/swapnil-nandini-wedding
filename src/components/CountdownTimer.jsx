@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { createStaggerContainer, createStaggerItem } from '../animations/royalMotion';
+import {
+  ROYAL_EASE,
+  ROYAL_VIEWPORT,
+  createStaggerContainer,
+} from '../animations/royalMotion';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 function getRemainingTime(targetMs) {
@@ -45,8 +49,20 @@ export function CountdownTimer({ targetIso, copy, isMarathi }) {
     { key: 'seconds', value: padTwo(remaining.seconds), label: copy.units.seconds },
   ];
 
-  const containerVariants = createStaggerContainer(prefersReducedMotion, 0.1, 0.05);
-  const itemVariants = createStaggerItem(prefersReducedMotion, 16);
+  const containerVariants = createStaggerContainer(prefersReducedMotion, 0.14, 0.25);
+  const itemVariants = {
+    hidden: prefersReducedMotion
+      ? { opacity: 0 }
+      : { opacity: 0, y: 22, scale: 0.94 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: prefersReducedMotion
+        ? { duration: 0.2 }
+        : { duration: 0.7, ease: ROYAL_EASE },
+    },
+  };
 
   return (
     <div className="w-full max-w-2xl mx-auto">
@@ -54,7 +70,7 @@ export function CountdownTimer({ targetIso, copy, isMarathi }) {
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.25 }}
+        viewport={ROYAL_VIEWPORT}
         className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5"
       >
         {units.map((unit) => (

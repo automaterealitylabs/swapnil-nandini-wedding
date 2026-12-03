@@ -9,13 +9,14 @@ import { ROYAL_EASE } from '../animations/royalMotion';
 export function JharokhaFrame({
   isInView = false,
   prefersReducedMotion = false,
+  baseDelay = 0,
   children,
 }) {
   const gradId = useId();
 
   const shutterTransition = prefersReducedMotion
     ? { duration: 0.25, ease: 'easeOut' }
-    : { duration: 1.05, delay: 0.15, ease: ROYAL_EASE };
+    : { duration: 1.0, delay: baseDelay + 0.12, ease: ROYAL_EASE };
 
   return (
     <div className="relative mx-auto w-full max-w-[290px] sm:max-w-[320px]">
@@ -51,7 +52,11 @@ export function JharokhaFrame({
             strokeWidth="4"
             initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0.3 }}
             animate={isInView ? { pathLength: 1, opacity: 1 } : undefined}
-            transition={{ duration: prefersReducedMotion ? 0.2 : 1.25, ease: ROYAL_EASE }}
+            transition={{
+              duration: prefersReducedMotion ? 0.2 : 1.2,
+              delay: prefersReducedMotion ? 0 : baseDelay,
+              ease: ROYAL_EASE,
+            }}
           />
 
           {/* Inner hairline gold arch */}
@@ -79,6 +84,17 @@ export function JharokhaFrame({
           style={{ perspective: '900px' }}
         >
           {children}
+
+          {/* Soft one-shot gold light sweep across portrait frame */}
+          {isInView && !prefersReducedMotion && (
+            <motion.div
+              aria-hidden="true"
+              initial={{ x: '-130%' }}
+              animate={{ x: '230%' }}
+              transition={{ duration: 1.35, delay: baseDelay + 0.6, ease: 'easeInOut' }}
+              className="pointer-events-none absolute inset-y-0 z-10 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-[#E9D4A5]/18 to-transparent"
+            />
+          )}
 
           {/* Left & Right Jharokha Shutters */}
           <motion.div

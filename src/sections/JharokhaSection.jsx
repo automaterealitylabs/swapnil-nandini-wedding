@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion';
 import {
-  createOrnamentReveal,
-  createSectionReveal,
-  createSlideReveal,
+  ROYAL_EASE,
+  ROYAL_VIEWPORT,
+  createFadeIn,
 } from '../animations/royalMotion';
 import { JharokhaCard } from '../components/JharokhaCard';
 import { GoldDivider, PeacockMotif } from '../components/Ornaments';
@@ -31,11 +31,11 @@ export function JharokhaSection({ language = 'en' }) {
         scrimClassName="bg-[#160D0E]/45"
       />
 
-      <motion.div
-        {...createSectionReveal(prefersReducedMotion)}
-        className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center text-center"
-      >
-        <p
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center text-center">
+        <motion.p
+          {...createFadeIn(prefersReducedMotion, 0.08, 0.7)}
+          whileInView={{ opacity: 1 }}
+          viewport={ROYAL_VIEWPORT}
           lang={isMarathi ? 'mr' : 'en'}
           className="text-[clamp(0.65rem,1.4vw,0.82rem)] font-semibold uppercase tracking-[0.28em] text-[#E9D4A5]/85"
           style={{
@@ -45,46 +45,77 @@ export function JharokhaSection({ language = 'en' }) {
           }}
         >
           {copy.eyebrow}
-        </p>
+        </motion.p>
 
-        <h2
-          lang={isMarathi ? 'mr' : 'en'}
-          className="royal-gold-gradient-text mt-2 text-[clamp(1.5rem,4vw,2.5rem)] font-bold tracking-wider"
-          style={{
-            fontFamily: isMarathi
-              ? 'var(--font-marathi-display)'
-              : 'var(--font-royal)',
-          }}
-        >
-          {copy.heading}
-        </h2>
+        {/* Masked Upward Reveal + Subtle Golden Light Sweep */}
+        <div className="mt-2 overflow-hidden py-1">
+          <motion.h2
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: '100%' }}
+            whileInView={{ opacity: 1, y: '0%' }}
+            viewport={ROYAL_VIEWPORT}
+            transition={{
+              duration: prefersReducedMotion ? 0.25 : 0.85,
+              delay: prefersReducedMotion ? 0 : 0.2,
+              ease: ROYAL_EASE,
+            }}
+            lang={isMarathi ? 'mr' : 'en'}
+            className={`${
+              prefersReducedMotion
+                ? 'royal-gold-gradient-text'
+                : 'royal-gold-sweep-text'
+            } text-[clamp(1.5rem,4vw,2.5rem)] font-bold tracking-wider`}
+            style={{
+              fontFamily: isMarathi
+                ? 'var(--font-marathi-display)'
+                : 'var(--font-royal)',
+              animationDelay: prefersReducedMotion ? undefined : '0.45s',
+            }}
+          >
+            {copy.heading}
+          </motion.h2>
+        </div>
 
         <GoldDivider className="my-5 max-w-[180px]" />
 
-        {/* Two Jharokha Windows + Connecting Ornamental Divider */}
+        {/* Two Jharokha Windows + Progressive Connecting Ornamental Divider */}
         <div className="mt-6 grid w-full grid-cols-1 items-start gap-8 md:grid-cols-[1fr_auto_1fr] md:gap-5 lg:gap-10">
-          <motion.div {...createSlideReveal(prefersReducedMotion, 0.08, -22, 14, 0.85)}>
-            <JharokhaCard person={copy.groom} isMarathi={isMarathi} />
-          </motion.div>
+          <JharokhaCard person={copy.groom} isMarathi={isMarathi} baseDelay={0} />
 
           {/* Connecting Ornamental Divider */}
-          <motion.div
-            {...createOrnamentReveal(prefersReducedMotion, 0.25)}
+          <div
             aria-hidden="true"
             className="flex flex-row md:flex-col items-center justify-center gap-3 self-center py-2 md:py-0"
           >
-            <span className="h-px w-12 md:h-20 md:w-px bg-gradient-to-r md:bg-gradient-to-b from-transparent via-[#C6A15B]/70 to-[#E9D4A5]" />
-            <div className="relative flex items-center justify-center">
+            <motion.span
+              initial={prefersReducedMotion ? false : { scaleX: 0, scaleY: 0, opacity: 0 }}
+              whileInView={{ scaleX: 1, scaleY: 1, opacity: 1 }}
+              viewport={ROYAL_VIEWPORT}
+              transition={{ duration: prefersReducedMotion ? 0.2 : 0.75, delay: 0.35, ease: ROYAL_EASE }}
+              style={{ transformOrigin: 'center bottom' }}
+              className="h-px w-12 md:h-20 md:w-px bg-gradient-to-r md:bg-gradient-to-b from-transparent via-[#C6A15B]/70 to-[#E9D4A5]"
+            />
+            <motion.div
+              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.72 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={ROYAL_VIEWPORT}
+              transition={{ duration: prefersReducedMotion ? 0.2 : 0.7, delay: 0.48, ease: ROYAL_EASE }}
+              className="relative flex items-center justify-center"
+            >
               <PeacockMotif className="h-12 w-12 opacity-90" />
-            </div>
-            <span className="h-px w-12 md:h-20 md:w-px bg-gradient-to-l md:bg-gradient-to-t from-transparent via-[#C6A15B]/70 to-[#E9D4A5]" />
-          </motion.div>
+            </motion.div>
+            <motion.span
+              initial={prefersReducedMotion ? false : { scaleX: 0, scaleY: 0, opacity: 0 }}
+              whileInView={{ scaleX: 1, scaleY: 1, opacity: 1 }}
+              viewport={ROYAL_VIEWPORT}
+              transition={{ duration: prefersReducedMotion ? 0.2 : 0.75, delay: 0.35, ease: ROYAL_EASE }}
+              style={{ transformOrigin: 'center top' }}
+              className="h-px w-12 md:h-20 md:w-px bg-gradient-to-l md:bg-gradient-to-t from-transparent via-[#C6A15B]/70 to-[#E9D4A5]"
+            />
+          </div>
 
-          <motion.div {...createSlideReveal(prefersReducedMotion, 0.14, 22, 14, 0.85)}>
-            <JharokhaCard person={copy.bride} isMarathi={isMarathi} />
-          </motion.div>
+          <JharokhaCard person={copy.bride} isMarathi={isMarathi} baseDelay={0.35} />
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

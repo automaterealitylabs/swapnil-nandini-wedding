@@ -41,12 +41,19 @@ export function FamilyPlaque({ name, variant = 'host', variants }) {
         className="absolute bottom-1 right-1 h-3.5 w-3.5 opacity-65"
       />
 
-      <p
+      <motion.p
+        variants={{
+          hidden: { opacity: 0 },
+          visible: {
+            opacity: 1,
+            transition: { duration: prefersReducedMotion ? 0.15 : 0.55, delay: 0.1, ease: ROYAL_EASE },
+          },
+        }}
         className="relative z-10 text-sm sm:text-base font-medium leading-snug text-[#F5EBDD]"
         style={{ fontFamily: 'var(--font-serif-elegant)' }}
       >
         {name}
-      </p>
+      </motion.p>
     </motion.div>
   );
 }

@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion';
 import {
+  ROYAL_EASE,
   ROYAL_VIEWPORT,
+  createFadeIn,
   createSectionReveal,
   createStaggerContainer,
-  createStaggerItem,
 } from '../animations/royalMotion';
 import { ChildrensScroll } from '../components/ChildrensScroll';
 import { FamilyPlaque } from '../components/FamilyPlaque';
@@ -21,8 +22,21 @@ export function FamilySection({ language = 'en' }) {
   const isMarathi = language === 'mr';
   const { hosts, welcomers, children, agastya, note } = INVITATION_META.family;
 
-  const containerVariants = createStaggerContainer(prefersReducedMotion, 0.08, 0.05);
-  const itemVariants = createStaggerItem(prefersReducedMotion, 14);
+  const hostContainerVariants = createStaggerContainer(prefersReducedMotion, 0.14, 0.32);
+  const welcomerContainerVariants = createStaggerContainer(prefersReducedMotion, 0.12, 0.3);
+  const plaqueVariants = {
+    hidden: prefersReducedMotion
+      ? { opacity: 0 }
+      : { opacity: 0, y: 18, scale: 0.96 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: prefersReducedMotion
+        ? { duration: 0.2 }
+        : { duration: 0.7, ease: ROYAL_EASE },
+    },
+  };
 
   return (
     <section
@@ -32,16 +46,22 @@ export function FamilySection({ language = 'en' }) {
     >
       <SectionBackdrop
         src="images/backgrounds/bg-family.webp"
-        scrimClassName="bg-[#160D0E]/52"
+        scrimClassName="bg-[#160D0E]/48"
+      />
+
+      {/* Warm Golden Palace Lighting Atmosphere */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(circle_at_50%_20%,rgba(233,212,165,0.1)_0%,transparent_55%)]"
       />
 
       <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center gap-16 sm:gap-20 text-center">
         {/* 1. FAMILY HOSTS */}
-        <motion.div
-          {...createSectionReveal(prefersReducedMotion)}
-          className="w-full"
-        >
-          <p
+        <div className="w-full">
+          <motion.p
+            {...createFadeIn(prefersReducedMotion, 0.08, 0.7)}
+            whileInView={{ opacity: 1 }}
+            viewport={ROYAL_VIEWPORT}
             lang={isMarathi ? 'mr' : 'en'}
             className="text-[clamp(0.65rem,1.4vw,0.82rem)] font-semibold uppercase tracking-[0.28em] text-[#E9D4A5]/85"
             style={{
@@ -51,34 +71,57 @@ export function FamilySection({ language = 'en' }) {
             }}
           >
             {isMarathi ? hosts.eyebrowMr : hosts.eyebrowEn}
-          </p>
+          </motion.p>
 
-          <h2
-            lang={isMarathi ? 'mr' : 'en'}
-            className="royal-gold-gradient-text mt-2 text-[clamp(1.45rem,3.8vw,2.4rem)] font-bold tracking-wide"
-            style={{
-              fontFamily: isMarathi
-                ? 'var(--font-marathi-display)'
-                : 'var(--font-royal)',
-            }}
-          >
-            {isMarathi ? hosts.headingMr : hosts.headingEn}
-          </h2>
+          <div className="mt-2 overflow-hidden py-0.5">
+            <motion.h2
+              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: '100%' }}
+              whileInView={{ opacity: 1, y: '0%' }}
+              viewport={ROYAL_VIEWPORT}
+              transition={{
+                duration: prefersReducedMotion ? 0.25 : 0.8,
+                delay: prefersReducedMotion ? 0 : 0.2,
+                ease: ROYAL_EASE,
+              }}
+              lang={isMarathi ? 'mr' : 'en'}
+              className={`${
+                prefersReducedMotion
+                  ? 'royal-gold-gradient-text'
+                  : 'royal-gold-sweep-text'
+              } text-[clamp(1.45rem,3.8vw,2.4rem)] font-bold tracking-wide`}
+              style={{
+                fontFamily: isMarathi
+                  ? 'var(--font-marathi-display)'
+                  : 'var(--font-royal)',
+                animationDelay: prefersReducedMotion ? undefined : '0.42s',
+              }}
+            >
+              {isMarathi ? hosts.headingMr : hosts.headingEn}
+            </motion.h2>
+          </div>
 
           {!isMarathi && (
-            <p
+            <motion.p
+              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={ROYAL_VIEWPORT}
+              transition={{
+                duration: prefersReducedMotion ? 0.2 : 0.65,
+                delay: prefersReducedMotion ? 0 : 0.36,
+                ease: ROYAL_EASE,
+              }}
               lang="mr"
               className="mt-1 text-lg sm:text-xl text-[#E9D4A5]/90"
               style={{ fontFamily: 'var(--font-marathi-display)' }}
             >
               {hosts.headingMr}
-            </p>
+            </motion.p>
           )}
 
           <GoldDivider className="my-5 max-w-[180px]" />
 
           <motion.div
-            variants={containerVariants}
+            variants={hostContainerVariants}
             initial="hidden"
             whileInView="visible"
             viewport={ROYAL_VIEWPORT}
@@ -92,19 +135,19 @@ export function FamilySection({ language = 'en' }) {
                   key={member.en}
                   name={displayName}
                   variant="host"
-                  variants={itemVariants}
+                  variants={plaqueVariants}
                 />
               );
             })}
           </motion.div>
-        </motion.div>
+        </div>
 
         {/* 2. SWAGATOTSUK — WELCOMING FAMILY */}
-        <motion.div
-          {...createSectionReveal(prefersReducedMotion)}
-          className="w-full"
-        >
-          <p
+        <div className="w-full">
+          <motion.p
+            {...createFadeIn(prefersReducedMotion, 0.08, 0.7)}
+            whileInView={{ opacity: 1 }}
+            viewport={ROYAL_VIEWPORT}
             lang={isMarathi ? 'mr' : 'en'}
             className="text-[clamp(0.65rem,1.4vw,0.82rem)] font-semibold uppercase tracking-[0.28em] text-[#E9D4A5]/85"
             style={{
@@ -114,24 +157,57 @@ export function FamilySection({ language = 'en' }) {
             }}
           >
             {isMarathi ? welcomers.eyebrowMr : welcomers.eyebrowEn}
-          </p>
+          </motion.p>
 
-          <h2
-            lang={isMarathi ? 'mr' : 'en'}
-            className="royal-gold-gradient-text mt-2 text-[clamp(1.45rem,3.8vw,2.3rem)] font-bold tracking-wide"
-            style={{
-              fontFamily: isMarathi
-                ? 'var(--font-marathi-display)'
-                : 'var(--font-royal)',
-            }}
-          >
-            {isMarathi ? welcomers.headingMr : welcomers.headingEn}
-          </h2>
+          <div className="mt-2 overflow-hidden py-0.5">
+            <motion.h2
+              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: '100%' }}
+              whileInView={{ opacity: 1, y: '0%' }}
+              viewport={ROYAL_VIEWPORT}
+              transition={{
+                duration: prefersReducedMotion ? 0.25 : 0.8,
+                delay: prefersReducedMotion ? 0 : 0.2,
+                ease: ROYAL_EASE,
+              }}
+              lang={isMarathi ? 'mr' : 'en'}
+              className={`${
+                prefersReducedMotion
+                  ? 'royal-gold-gradient-text'
+                  : 'royal-gold-sweep-text'
+              } text-[clamp(1.45rem,3.8vw,2.3rem)] font-bold tracking-wide`}
+              style={{
+                fontFamily: isMarathi
+                  ? 'var(--font-marathi-display)'
+                  : 'var(--font-royal)',
+                animationDelay: prefersReducedMotion ? undefined : '0.42s',
+              }}
+            >
+              {isMarathi ? welcomers.headingMr : 'Swagatotsuk'}
+            </motion.h2>
+          </div>
+
+          {!isMarathi && (
+            <motion.p
+              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={ROYAL_VIEWPORT}
+              transition={{
+                duration: prefersReducedMotion ? 0.2 : 0.65,
+                delay: prefersReducedMotion ? 0 : 0.36,
+                ease: ROYAL_EASE,
+              }}
+              lang="mr"
+              className="mt-1 text-lg sm:text-xl text-[#E9D4A5]/90"
+              style={{ fontFamily: 'var(--font-marathi-display)' }}
+            >
+              {welcomers.headingMr}
+            </motion.p>
+          )}
 
           <GoldDivider className="my-5 max-w-[160px]" />
 
           <motion.div
-            variants={containerVariants}
+            variants={welcomerContainerVariants}
             initial="hidden"
             whileInView="visible"
             viewport={ROYAL_VIEWPORT}
@@ -142,11 +218,11 @@ export function FamilySection({ language = 'en' }) {
                 key={member}
                 name={member}
                 variant="welcomer"
-                variants={itemVariants}
+                variants={plaqueVariants}
               />
             ))}
           </motion.div>
-        </motion.div>
+        </div>
 
         {/* 3. CHILDREN'S INVITATION */}
         <div className="w-full">

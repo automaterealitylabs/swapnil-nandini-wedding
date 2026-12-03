@@ -1,8 +1,7 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useInView } from 'framer-motion';
 import {
   ROYAL_EASE,
-  ROYAL_VIEWPORT,
   createStaggerContainer,
 } from '../animations/royalMotion';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
@@ -31,6 +30,8 @@ function padTwo(value) {
  * locked to 14 December 2026, 6:30 PM IST (Asia/Kolkata).
  */
 export function CountdownTimer({ targetIso, copy, isMarathi }) {
+  const timerRef = useRef(null);
+  const timerInView = useInView(timerRef, { once: true, amount: 0.25 });
   const prefersReducedMotion = usePrefersReducedMotion();
   const targetMs = Date.parse(targetIso);
   const [remaining, setRemaining] = useState(() => getRemainingTime(targetMs));
@@ -65,12 +66,11 @@ export function CountdownTimer({ targetIso, copy, isMarathi }) {
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto">
+    <div ref={timerRef} className="w-full max-w-2xl mx-auto">
       <motion.div
         variants={containerVariants}
         initial="hidden"
-        whileInView="visible"
-        viewport={ROYAL_VIEWPORT}
+        animate={timerInView ? 'visible' : 'hidden'}
         className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5"
       >
         {units.map((unit) => (

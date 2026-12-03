@@ -2,8 +2,6 @@ import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import {
   ROYAL_EASE,
-  ROYAL_VIEWPORT,
-  createFadeIn,
   createSectionReveal,
   createStaggerContainer,
 } from '../animations/royalMotion';
@@ -19,8 +17,12 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
  * Special Invitation from Agastya, and Special Note Ribbon.
  */
 export function FamilySection({ language = 'en' }) {
+  const hostsRef = useRef(null);
+  const welcomersRef = useRef(null);
   const agastyaRef = useRef(null);
-  const agastyaInView = useInView(agastyaRef, { once: true, amount: 0.2 });
+  const hostsInView = useInView(hostsRef, { once: true, amount: 0.2 });
+  const welcomersInView = useInView(welcomersRef, { once: true, amount: 0.18 });
+  const agastyaInView = useInView(agastyaRef, { once: true, amount: 0.22 });
   const prefersReducedMotion = usePrefersReducedMotion();
   const isMarathi = language === 'mr';
   const { hosts, welcomers, children, agastya, note } = INVITATION_META.family;
@@ -60,11 +62,11 @@ export function FamilySection({ language = 'en' }) {
 
       <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center gap-16 sm:gap-20 text-center">
         {/* 1. FAMILY HOSTS */}
-        <div className="w-full">
+        <div ref={hostsRef} className="w-full">
           <motion.p
-            {...createFadeIn(prefersReducedMotion, 0.08, 0.7)}
-            whileInView={{ opacity: 1 }}
-            viewport={ROYAL_VIEWPORT}
+            initial={{ opacity: 0 }}
+            animate={hostsInView ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0.2 : 0.7, delay: 0.08, ease: ROYAL_EASE }}
             lang={isMarathi ? 'mr' : 'en'}
             className="text-[clamp(0.65rem,1.4vw,0.82rem)] font-semibold uppercase tracking-[0.28em] text-[#E9D4A5]/85"
             style={{
@@ -79,8 +81,7 @@ export function FamilySection({ language = 'en' }) {
           <div className="mt-2 overflow-hidden py-0.5">
             <motion.h2
               initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: '100%' }}
-              whileInView={{ opacity: 1, y: '0%' }}
-              viewport={ROYAL_VIEWPORT}
+              animate={hostsInView ? { opacity: 1, y: '0%' } : undefined}
               transition={{
                 duration: prefersReducedMotion ? 0.25 : 0.8,
                 delay: prefersReducedMotion ? 0 : 0.2,
@@ -88,9 +89,9 @@ export function FamilySection({ language = 'en' }) {
               }}
               lang={isMarathi ? 'mr' : 'en'}
               className={`${
-                prefersReducedMotion
-                  ? 'royal-gold-gradient-text'
-                  : 'royal-gold-sweep-text'
+                !prefersReducedMotion && hostsInView
+                  ? 'royal-gold-sweep-text'
+                  : 'royal-gold-gradient-text'
               } text-[clamp(1.45rem,3.8vw,2.4rem)] font-bold tracking-wide`}
               style={{
                 fontFamily: isMarathi
@@ -106,8 +107,7 @@ export function FamilySection({ language = 'en' }) {
           {!isMarathi && (
             <motion.p
               initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={ROYAL_VIEWPORT}
+              animate={hostsInView ? { opacity: 1, y: 0 } : undefined}
               transition={{
                 duration: prefersReducedMotion ? 0.2 : 0.65,
                 delay: prefersReducedMotion ? 0 : 0.36,
@@ -121,13 +121,12 @@ export function FamilySection({ language = 'en' }) {
             </motion.p>
           )}
 
-          <GoldDivider className="my-5 max-w-[180px]" />
+          <GoldDivider isInView={hostsInView} className="my-5 max-w-[180px]" />
 
           <motion.div
             variants={hostContainerVariants}
             initial="hidden"
-            whileInView="visible"
-            viewport={ROYAL_VIEWPORT}
+            animate={hostsInView ? 'visible' : 'hidden'}
             className="mx-auto grid w-full max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2"
           >
             {hosts.members.map((member) => {
@@ -146,11 +145,11 @@ export function FamilySection({ language = 'en' }) {
         </div>
 
         {/* 2. SWAGATOTSUK — WELCOMING FAMILY */}
-        <div className="w-full">
+        <div ref={welcomersRef} className="w-full">
           <motion.p
-            {...createFadeIn(prefersReducedMotion, 0.08, 0.7)}
-            whileInView={{ opacity: 1 }}
-            viewport={ROYAL_VIEWPORT}
+            initial={{ opacity: 0 }}
+            animate={welcomersInView ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0.2 : 0.7, delay: 0.08, ease: ROYAL_EASE }}
             lang={isMarathi ? 'mr' : 'en'}
             className="text-[clamp(0.65rem,1.4vw,0.82rem)] font-semibold uppercase tracking-[0.28em] text-[#E9D4A5]/85"
             style={{
@@ -165,8 +164,7 @@ export function FamilySection({ language = 'en' }) {
           <div className="mt-2 overflow-hidden py-0.5">
             <motion.h2
               initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: '100%' }}
-              whileInView={{ opacity: 1, y: '0%' }}
-              viewport={ROYAL_VIEWPORT}
+              animate={welcomersInView ? { opacity: 1, y: '0%' } : undefined}
               transition={{
                 duration: prefersReducedMotion ? 0.25 : 0.8,
                 delay: prefersReducedMotion ? 0 : 0.2,
@@ -174,9 +172,9 @@ export function FamilySection({ language = 'en' }) {
               }}
               lang={isMarathi ? 'mr' : 'en'}
               className={`${
-                prefersReducedMotion
-                  ? 'royal-gold-gradient-text'
-                  : 'royal-gold-sweep-text'
+                !prefersReducedMotion && welcomersInView
+                  ? 'royal-gold-sweep-text'
+                  : 'royal-gold-gradient-text'
               } text-[clamp(1.45rem,3.8vw,2.3rem)] font-bold tracking-wide`}
               style={{
                 fontFamily: isMarathi
@@ -192,8 +190,7 @@ export function FamilySection({ language = 'en' }) {
           {!isMarathi && (
             <motion.p
               initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={ROYAL_VIEWPORT}
+              animate={welcomersInView ? { opacity: 1, y: 0 } : undefined}
               transition={{
                 duration: prefersReducedMotion ? 0.2 : 0.65,
                 delay: prefersReducedMotion ? 0 : 0.36,
@@ -207,13 +204,12 @@ export function FamilySection({ language = 'en' }) {
             </motion.p>
           )}
 
-          <GoldDivider className="my-5 max-w-[160px]" />
+          <GoldDivider isInView={welcomersInView} className="my-5 max-w-[160px]" />
 
           <motion.div
             variants={welcomerContainerVariants}
             initial="hidden"
-            whileInView="visible"
-            viewport={ROYAL_VIEWPORT}
+            animate={welcomersInView ? 'visible' : 'hidden'}
             className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
           >
             {welcomers.members.map((member) => (
@@ -295,7 +291,7 @@ export function FamilySection({ language = 'en' }) {
             {agastya.message}
           </motion.p>
 
-          <GoldDivider className="my-4 max-w-[120px]" />
+          <GoldDivider isInView={agastyaInView} className="my-4 max-w-[120px]" />
 
           {/* Masked Reveal + Metallic Gold Light Sweep for Agastya Kahalkar */}
           <div className="overflow-hidden py-0.5">
@@ -304,9 +300,9 @@ export function FamilySection({ language = 'en' }) {
               animate={agastyaInView ? { opacity: 1, y: '0%' } : undefined}
               transition={{ duration: prefersReducedMotion ? 0.25 : 0.8, delay: 0.72, ease: ROYAL_EASE }}
               className={`${
-                prefersReducedMotion
-                  ? 'royal-gold-gradient-text'
-                  : 'royal-gold-sweep-text'
+                !prefersReducedMotion && agastyaInView
+                  ? 'royal-gold-sweep-text'
+                  : 'royal-gold-gradient-text'
               } text-lg sm:text-xl font-semibold tracking-wider`}
               style={{
                 fontFamily: 'var(--font-royal)',

@@ -7,7 +7,7 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
  * and landscape viewports load only the matching WebP asset, with a very subtle
  * long-duration cinematic zoom and breakpoint-tuned object-position.
  */
-export function SunsetLandscape({ palaceY }) {
+export function SunsetLandscape({ palaceY, isActive = true }) {
   const prefersReducedMotion = usePrefersReducedMotion();
   const [isHidden, setIsHidden] = useState(() =>
     typeof document !== 'undefined' ? document.visibilityState === 'hidden' : false,
@@ -32,7 +32,7 @@ export function SunsetLandscape({ palaceY }) {
           style={
             prefersReducedMotion
               ? undefined
-              : { animationPlayState: isHidden ? 'paused' : 'running' }
+              : { animationPlayState: isHidden || !isActive ? 'paused' : 'running' }
           }
           className={`block h-full w-full ${
             prefersReducedMotion ? '' : 'royal-cinema-zoom'

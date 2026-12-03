@@ -1,10 +1,6 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import {
-  ROYAL_EASE,
-  ROYAL_VIEWPORT,
-  createFadeIn,
-} from '../animations/royalMotion';
+import { ROYAL_EASE } from '../animations/royalMotion';
 import { CornerFiligree, GoldDivider } from '../components/Ornaments';
 import { SectionBackdrop } from '../components/SectionBackdrop';
 import { INVITATION_META } from '../data/theme';
@@ -133,7 +129,7 @@ function EventCard({ item, copy, isMarathi, prefersReducedMotion, baseDelay }) {
         </motion.h3>
       </div>
 
-      <GoldDivider className="my-3.5 max-w-[110px]" />
+      <GoldDivider isInView={isInView} className="my-3.5 max-w-[110px]" />
 
       <dl className="flex w-full flex-col gap-2.5 text-sm sm:text-base">
         {item.date && (
@@ -228,12 +224,15 @@ function EventCard({ item, copy, isMarathi, prefersReducedMotion, baseDelay }) {
  * synced with EN | मराठी.
  */
 export function EventSection({ language = 'en' }) {
+  const sectionRef = useRef(null);
+  const sectionInView = useInView(sectionRef, { once: true, amount: 0.18 });
   const prefersReducedMotion = usePrefersReducedMotion();
   const isMarathi = language === 'mr';
   const copy = INVITATION_META.events[language];
 
   return (
     <section
+      ref={sectionRef}
       id="events-section"
       aria-label={copy.heading}
       className="relative w-full max-w-full overflow-hidden royal-velvet-bg px-4 py-14 sm:px-8 sm:py-20"
@@ -251,9 +250,9 @@ export function EventSection({ language = 'en' }) {
 
       <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center text-center">
         <motion.p
-          {...createFadeIn(prefersReducedMotion, 0.08, 0.7)}
-          whileInView={{ opacity: 1 }}
-          viewport={ROYAL_VIEWPORT}
+          initial={{ opacity: 0 }}
+          animate={sectionInView ? { opacity: 1 } : { opacity: 0 }}
+          transition={{ duration: prefersReducedMotion ? 0.2 : 0.7, delay: 0.08, ease: ROYAL_EASE }}
           lang={isMarathi ? 'mr' : 'en'}
           className="text-[clamp(0.65rem,1.4vw,0.82rem)] font-semibold uppercase tracking-[0.28em] text-[#E9D4A5]/85"
           style={{
@@ -268,8 +267,7 @@ export function EventSection({ language = 'en' }) {
         <div className="mt-2 overflow-hidden py-0.5">
           <motion.h2
             initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: '100%' }}
-            whileInView={{ opacity: 1, y: '0%' }}
-            viewport={ROYAL_VIEWPORT}
+            animate={sectionInView ? { opacity: 1, y: '0%' } : undefined}
             transition={{
               duration: prefersReducedMotion ? 0.25 : 0.85,
               delay: prefersReducedMotion ? 0 : 0.2,
@@ -277,9 +275,9 @@ export function EventSection({ language = 'en' }) {
             }}
             lang={isMarathi ? 'mr' : 'en'}
             className={`${
-              prefersReducedMotion
-                ? 'royal-gold-gradient-text'
-                : 'royal-gold-sweep-text'
+              !prefersReducedMotion && sectionInView
+                ? 'royal-gold-sweep-text'
+                : 'royal-gold-gradient-text'
             } text-[clamp(1.5rem,4vw,2.5rem)] font-bold tracking-wider`}
             style={{
               fontFamily: isMarathi
@@ -292,7 +290,7 @@ export function EventSection({ language = 'en' }) {
           </motion.h2>
         </div>
 
-        <GoldDivider className="my-5 max-w-[180px]" />
+        <GoldDivider isInView={sectionInView} className="my-5 max-w-[180px]" />
 
         {/* Animated Timeline Connector drawing progressively from Center Outward */}
         <div
@@ -301,23 +299,20 @@ export function EventSection({ language = 'en' }) {
         >
           <motion.span
             initial={prefersReducedMotion ? false : { scale: 0, opacity: 0 }}
-            whileInView={{ scale: 1, opacity: 1 }}
-            viewport={ROYAL_VIEWPORT}
+            animate={sectionInView ? { scale: 1, opacity: 1 } : undefined}
             transition={{ duration: 0.4, delay: 1.0, ease: ROYAL_EASE }}
             className="h-2 w-2 rounded-full border border-[#E9D4A5] bg-[#164E4A]"
           />
           <motion.span
             initial={prefersReducedMotion ? false : { scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={ROYAL_VIEWPORT}
+            animate={sectionInView ? { scaleX: 1 } : undefined}
             transition={{ duration: prefersReducedMotion ? 0.2 : 0.85, delay: 0.4, ease: ROYAL_EASE }}
             style={{ transformOrigin: 'right center' }}
             className="h-px flex-1 bg-gradient-to-l from-[#E9D4A5] via-[#C6A15B] to-[#C6A15B]"
           />
           <motion.span
             initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.6 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={ROYAL_VIEWPORT}
+            animate={sectionInView ? { opacity: 1, scale: 1 } : undefined}
             transition={{ duration: 0.45, delay: 0.32, ease: ROYAL_EASE }}
             className="text-[11px] text-[#E9D4A5]"
           >
@@ -325,16 +320,14 @@ export function EventSection({ language = 'en' }) {
           </motion.span>
           <motion.span
             initial={prefersReducedMotion ? false : { scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={ROYAL_VIEWPORT}
+            animate={sectionInView ? { scaleX: 1 } : undefined}
             transition={{ duration: prefersReducedMotion ? 0.2 : 0.85, delay: 0.4, ease: ROYAL_EASE }}
             style={{ transformOrigin: 'left center' }}
             className="h-px flex-1 bg-gradient-to-r from-[#E9D4A5] via-[#C6A15B] to-[#C6A15B]"
           />
           <motion.span
             initial={prefersReducedMotion ? false : { scale: 0, opacity: 0 }}
-            whileInView={{ scale: 1, opacity: 1 }}
-            viewport={ROYAL_VIEWPORT}
+            animate={sectionInView ? { scale: 1, opacity: 1 } : undefined}
             transition={{ duration: 0.4, delay: 1.0, ease: ROYAL_EASE }}
             className="h-2 w-2 rounded-full border border-[#E9D4A5] bg-[#741827]"
           />

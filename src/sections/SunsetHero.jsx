@@ -1,10 +1,6 @@
 import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import {
-  ROYAL_EASE,
-  createFadeUp,
-  createLetterReveal,
-} from '../animations/royalMotion';
+import { ROYAL_EASE } from '../animations/royalMotion';
 import { LanguageToggle } from '../components/LanguageToggle';
 import { RosePetals } from '../components/RosePetals';
 import { SunsetLandscape } from '../components/SunsetLandscape';
@@ -62,7 +58,7 @@ export function SunsetHero({
       >
         {/* Multi-layered Sunset Sky, Sunbeams & Rajasthani Palace */}
         <SunsetSky skyY={skyY} beamsY={beamsY} />
-        <SunsetLandscape palaceY={palaceY} />
+        <SunsetLandscape palaceY={palaceY} isActive={isRevealed} />
 
         {/* Soft Top-to-Upper-Sky Contrast Gradient (keeps palace bright & dominant) */}
         <div

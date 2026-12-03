@@ -1,9 +1,6 @@
-import { motion } from 'framer-motion';
-import {
-  ROYAL_EASE,
-  ROYAL_VIEWPORT,
-  createFadeIn,
-} from '../animations/royalMotion';
+import { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
+import { ROYAL_EASE } from '../animations/royalMotion';
 import { CountdownTimer } from '../components/CountdownTimer';
 import { LanguageToggle } from '../components/LanguageToggle';
 import { GoldDivider } from '../components/Ornaments';
@@ -17,12 +14,15 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
  * Connected to #countdown-anchor from SunsetHero and synced with EN | मराठी toggle.
  */
 export function CountdownSection({ language = 'en', onLanguageChange }) {
+  const sectionRef = useRef(null);
+  const sectionInView = useInView(sectionRef, { once: true, amount: 0.2 });
   const prefersReducedMotion = usePrefersReducedMotion();
   const isMarathi = language === 'mr';
   const copy = INVITATION_META.countdown[language];
 
   return (
     <section
+      ref={sectionRef}
       id="countdown-anchor"
       aria-label={copy.heading}
       className="relative w-full max-w-full overflow-hidden royal-velvet-bg px-4 py-14 sm:px-8 sm:py-20"
@@ -46,9 +46,9 @@ export function CountdownSection({ language = 'en', onLanguageChange }) {
         )}
 
         <motion.p
-          {...createFadeIn(prefersReducedMotion, 0.08, 0.7)}
-          whileInView={{ opacity: 1 }}
-          viewport={ROYAL_VIEWPORT}
+          initial={{ opacity: 0 }}
+          animate={sectionInView ? { opacity: 1 } : { opacity: 0 }}
+          transition={{ duration: prefersReducedMotion ? 0.2 : 0.7, delay: 0.08, ease: ROYAL_EASE }}
           lang={isMarathi ? 'mr' : 'en'}
           className="text-[clamp(0.65rem,1.4vw,0.82rem)] font-semibold uppercase tracking-[0.28em] text-[#E9D4A5]/85"
           style={{
@@ -64,8 +64,7 @@ export function CountdownSection({ language = 'en', onLanguageChange }) {
         <div className="mt-2 overflow-hidden py-1">
           <motion.h2
             initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: '100%' }}
-            whileInView={{ opacity: 1, y: '0%' }}
-            viewport={ROYAL_VIEWPORT}
+            animate={sectionInView ? { opacity: 1, y: '0%' } : undefined}
             transition={{
               duration: prefersReducedMotion ? 0.25 : 0.85,
               delay: prefersReducedMotion ? 0 : 0.2,
@@ -73,9 +72,9 @@ export function CountdownSection({ language = 'en', onLanguageChange }) {
             }}
             lang={isMarathi ? 'mr' : 'en'}
             className={`${
-              prefersReducedMotion
-                ? 'royal-gold-gradient-text'
-                : 'royal-gold-sweep-text'
+              !prefersReducedMotion && sectionInView
+                ? 'royal-gold-sweep-text'
+                : 'royal-gold-gradient-text'
             } text-[clamp(1.5rem,4vw,2.5rem)] font-bold tracking-wider`}
             style={{
               fontFamily: isMarathi
@@ -88,7 +87,7 @@ export function CountdownSection({ language = 'en', onLanguageChange }) {
           </motion.h2>
         </div>
 
-        <GoldDivider className="my-5 max-w-[180px]" />
+        <GoldDivider isInView={sectionInView} className="my-5 max-w-[180px]" />
 
         {/* Four Royal Arch Countdown Units */}
         <CountdownTimer

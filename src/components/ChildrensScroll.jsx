@@ -155,7 +155,7 @@ export function ChildrensScroll({ data, isMarathi }) {
             </motion.h3>
           </div>
 
-          <GoldDivider className="my-4 max-w-[160px]" />
+          <GoldDivider isInView={isInView} className="my-4 max-w-[160px]" />
 
           {/* Sequential Royal Name Badges (Row 1 -> Row 2 -> Final Centered) */}
           <motion.ul

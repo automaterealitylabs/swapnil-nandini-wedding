@@ -15,7 +15,7 @@ import { smoothScrollToTop } from '../utils/smoothScroll';
  */
 export function FooterSection({ language = 'en' }) {
   const footerRef = useRef(null);
-  const isInView = useInView(footerRef, { once: true, amount: 0.14 });
+  const isInView = useInView(footerRef, { once: true, amount: 0.18 });
   const prefersReducedMotion = usePrefersReducedMotion();
   const isMarathi = language === 'mr';
   const copy = INVITATION_META.footer[language];
@@ -107,9 +107,9 @@ export function FooterSection({ language = 'en' }) {
           transition={{ duration: prefersReducedMotion ? 0.25 : 1.15, delay: 0.45, ease: ROYAL_EASE }}
           lang={isMarathi ? 'mr' : 'en'}
           className={`${
-            prefersReducedMotion
-              ? 'royal-gold-gradient-text'
-              : 'royal-gold-sweep-text'
+            !prefersReducedMotion && isInView
+              ? 'royal-gold-sweep-text'
+              : 'royal-gold-gradient-text'
           } mt-1 inline-block px-6 py-2 -my-1 text-3xl sm:text-5xl font-normal leading-[1.22]`}
           style={{
             fontFamily: isMarathi
@@ -137,7 +137,7 @@ export function FooterSection({ language = 'en' }) {
           {copy.date}
         </motion.p>
 
-        <GoldDivider className="my-5 max-w-[160px]" />
+        <GoldDivider isInView={isInView} className="my-5 max-w-[160px]" />
 
         {/* 4. Closing Messages: Marathi -> English -> Family */}
         <motion.p

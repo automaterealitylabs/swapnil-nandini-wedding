@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3B101B" />
+      <stop offset="55%" stop-color="#5B1626" />
+      <stop offset="100%" stop-color="#1E070D" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5EBDD" />
+      <stop offset="50%" stop-color="#E9D4A5" />
+      <stop offset="100%" stop-color="#C6A15B" />
+    </linearGradient>
+  </defs>
+  <rect width="360" height="440" fill="url(#bg)" />
+  <circle cx="180" cy="180" r="130" fill="#E9D4A5" fill-opacity="0.06" />
+  <path d="M40 420 L40 165 C40 90 105 48 180 28 C255 48 320 90 320 165 L320 420" stroke="url(#gold)" stroke-width="1.5" stroke-opacity="0.45" />
+  <!-- Royal Bride Mundavalya / Lotus Ornamental Emblem (No invented face) -->
+  <g transform="translate(180, 175)">
+    <circle cx="0" cy="0" r="64" fill="#164E4A" fill-opacity="0.35" stroke="url(#gold)" stroke-width="1.5" stroke-dasharray="4 4" />
+    <path d="M0 -40 Q18 -14 0 18 Q-18 -14 0 -40 Z" fill="#741827" fill-opacity="0.85" stroke="url(#gold)" stroke-width="1.5" />
+    <path d="M-28 -16 Q-8 -4 -2 18 Q-24 12 -28 -16 Z" fill="#164E4A" fill-opacity="0.7" stroke="url(#gold)" stroke-width="1.2" />
+    <path d="M28 -16 Q8 -4 2 18 Q24 12 28 -16 Z" fill="#164E4A" fill-opacity="0.7" stroke="url(#gold)" stroke-width="1.2" />
+    <circle cx="0" cy="-46" r="3.5" fill="#F5EBDD" />
+    <path d="M-38 42 Q0 58 38 42" stroke="url(#gold)" stroke-width="1.6" stroke-linecap="round" />
+  </g>
+  <text x="180" y="340" text-anchor="middle" fill="#E9D4A5" fill-opacity="0.72" font-family="Georgia, serif" font-size="13" letter-spacing="4">BRIDE PORTRAIT</text>
+</svg>

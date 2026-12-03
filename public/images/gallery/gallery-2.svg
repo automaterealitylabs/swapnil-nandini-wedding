@@ -1,0 +1,21 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E070D"/>
+      <stop offset="50%" stop-color="#741827"/>
+      <stop offset="100%" stop-color="#160D0E"/>
+    </linearGradient>
+    <linearGradient id="gold2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5EBDD"/>
+      <stop offset="50%" stop-color="#E9D4A5"/>
+      <stop offset="100%" stop-color="#C6A15B"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg2)"/>
+  <rect x="18" y="18" width="564" height="414" rx="12" stroke="url(#gold2)" stroke-width="1.5" stroke-opacity="0.55"/>
+  <path d="M54 405 L54 150 Q54 90 120 75 Q210 42 300 28 Q390 42 480 75 Q546 90 546 150 L546 405 Z" stroke="url(#gold2)" stroke-width="1.8" stroke-opacity="0.75"/>
+  <circle cx="300" cy="200" r="54" fill="#160D0E" fill-opacity="0.4" stroke="url(#gold2)" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <path d="M300 162 Q318 186 300 218 Q282 186 300 162 Z" fill="#C6A15B" fill-opacity="0.7"/>
+  <text x="300" y="315" text-anchor="middle" fill="#E9D4A5" font-family="Georgia, serif" font-size="20" letter-spacing="4">MANDAP PUJAN</text>
+  <text x="300" y="346" text-anchor="middle" fill="#F5EBDD" fill-opacity="0.7" font-family="Georgia, serif" font-size="13" letter-spacing="3">SWAPNIL &amp; NANDINI</text>
+</svg>

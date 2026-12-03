@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+@theme {
+  /* Royal Color Palette */
+  --color-royal-crimson: #741827;
+  --color-royal-maroon: #3B101B;
+  --color-royal-gold: #C6A15B;
+  --color-royal-champagne: #E9D4A5;
+  --color-royal-teal: #164E4A;
+  --color-royal-ivory: #F5EBDD;
+  --color-royal-obsidian: #160D0E;
+  --color-palace-sandstone: #E5C597;
+  --color-palace-sandstone-deep: #B58450;
+
+  /* Typography */
+  --font-royal: "Cinzel Decorative", Georgia, serif;
+  --font-serif-elegant: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-marathi-display: "Tiro Devanagari Marathi", serif;
+  --font-marathi-body: "Noto Serif Devanagari", serif;
+}
+
+@layer base {
+  html {
+    background-color: #160D0E;
+    color: #F5EBDD;
+    font-family: var(--font-serif-elegant);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #160D0E;
+    color: #F5EBDD;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-royal);
+    letter-spacing: 0.04em;
+  }
+}
+
+/* Velvet & Gold Surface Utilities */
+.royal-velvet-bg {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(233, 212, 165, 0.16) 0%, transparent 52%),
+    radial-gradient(circle at 14% 82%, rgba(22, 78, 74, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 86% 22%, rgba(116, 24, 39, 0.42) 0%, transparent 54%),
+    linear-gradient(180deg, #160D0E 0%, #2C0B14 48%, #160D0E 100%);
+}
+
+/* Warm Sandstone Palace Courtyard Backdrop */
+.palace-courtyard-bg {
+  background:
+    radial-gradient(circle at 50% 24%, rgba(245, 222, 179, 0.2) 0%, transparent 58%),
+    radial-gradient(circle at 50% 85%, rgba(212, 169, 115, 0.16) 0%, transparent 45%),
+    linear-gradient(180deg, #21120E 0%, #2E1912 36%, #1B0E0D 100%);
+}
+
+/* Subtle woven velvet damask texture */
+.royal-velvet-texture {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(233, 212, 165, 0.018) 0px,
+      rgba(233, 212, 165, 0.018) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(198, 161, 91, 0.018) 0px,
+      rgba(198, 161, 91, 0.018) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+}
+
+/* Warm dark brown carved palace wood */
+.royal-wood-door {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.38) 0%, transparent 12%, transparent 88%, rgba(0, 0, 0, 0.44) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(233, 212, 165, 0.025) 0px,
+      rgba(233, 212, 165, 0.025) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    linear-gradient(180deg, #5A3522 0%, #442516 45%, #2E170D 100%);
+}
+
+/* Warm illuminated palace marble floor */
+.palace-marble-floor {
+  background:
+    linear-gradient(105deg, transparent 15%, rgba(245, 235, 221, 0.18) 32%, transparent 48%),
+    linear-gradient(75deg, transparent 42%, rgba(233, 212, 165, 0.22) 60%, transparent 78%),
+    linear-gradient(180deg, #D9C3A3 0%, #EAD9BE 45%, #B89972 100%);
+}
+
+/* Warm illuminated palace interior welcome backdrop */
+.royal-welcome-glow {
+  background:
+    radial-gradient(circle at 50% 34%, rgba(233, 212, 165, 0.28) 0%, rgba(198, 161, 91, 0.11) 36%, transparent 68%),
+    radial-gradient(circle at 20% 80%, rgba(22, 78, 74, 0.28) 0%, transparent 52%),
+    radial-gradient(circle at 80% 20%, rgba(116, 24, 39, 0.45) 0%, transparent 56%),
+    linear-gradient(180deg, #160D0E 0%, #350F1A 50%, #160D0E 100%);
+}
+
+.royal-gold-gradient-text {
+  background: linear-gradient(135deg, #F5EBDD 0%, #E9D4A5 38%, #C6A15B 72%, #E9D4A5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes royal-dust-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    opacity: var(--particle-opacity, 0.42);
+  }
+  75% {
+    opacity: calc(var(--particle-opacity, 0.42) * 0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--particle-drift, 12px), -150px, 0);
+  }
+}
+
+.royal-particle {
+  animation-name: royal-dust-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
+@keyframes royal-petal-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -30px, 0) rotate(0deg);
+  }
+  15% {
+    opacity: 0.72;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--petal-sway, 36px), 105dvh, 0) rotate(var(--petal-spin, 220deg));
+  }
+}
+
+.royal-petal {
+  animation-name: royal-petal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
+@keyframes royal-cinema-zoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.045);
+  }
+}
+
+.royal-cinema-zoom {
+  animation: royal-cinema-zoom 28s ease-in-out infinite alternate;
+  transform-origin: 50% 75%;
+}
+
+@keyframes royal-foil-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.royal-foil-shimmer {
+  animation: royal-foil-shimmer 4.5s ease-in-out infinite;
+}
+
+.royal-sunset-sky {
+  background:
+    radial-gradient(circle at 50% 62%, rgba(246, 184, 142, 0.55) 0%, rgba(224, 142, 69, 0.35) 28%, transparent 62%),
+    linear-gradient(
+      180deg,
+      #1E0A12 0%,
+      #4A1525 22%,
+      #7E2636 42%,
+      #B85D6E 60%,
+      #DF8B57 78%,
+      #F6B88E 92%,
+      #3B101B 100%
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

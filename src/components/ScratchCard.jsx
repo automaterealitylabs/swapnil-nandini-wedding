@@ -1,0 +1,377 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { playRoyalChime } from '../utils/royalAudio';
+import { CornerFiligree, GoldDivider } from './Ornaments';
+
+const REVEAL_THRESHOLD = 0.55;
+
+/**
+ * Interactive Scratch-to-Reveal wedding date card.
+ * - 100% opaque antique-gold foil surface displaying ONLY "SCRATCH TO REVEAL" (or Marathi equivalent)
+ * - Smooth continuous pointer stroke interpolation via destination-out
+ * - Auto-reveals at >= 55% cleared, showing 14 • 12 • 2026 / SAVE THE DATE / 6:30 PM IST
+ * - Sized ~480–520px on desktop and full-fit on 320px+ mobile
+ */
+export function ScratchCard({ copy, isMarathi }) {
+  const canvasRef = useRef(null);
+  const containerRef = useRef(null);
+  const isDrawingRef = useRef(false);
+  const lastPointRef = useRef(null);
+  const strokeCountRef = useRef(0);
+
+  const [isRevealed, setIsRevealed] = useState(false);
+  const [hasScratched, setHasScratched] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
+
+  const drawFoilSurface = useCallback(() => {
+    const canvas = canvasRef.current;
+    const container = containerRef.current;
+    if (!canvas || !container) return;
+
+    const rect = container.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(rect.width * dpr);
+    canvas.height = Math.floor(rect.height * dpr);
+
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+
+    // Rich opaque antique-gold foil gradient
+    const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+    grad.addColorStop(0, '#8C692F');
+    grad.addColorStop(0.25, '#C6A15B');
+    grad.addColorStop(0.5, '#F2E2BA');
+    grad.addColorStop(0.75, '#C6A15B');
+    grad.addColorStop(1, '#7D5C25');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, rect.width, rect.height);
+
+    // Subtle diagonal brushed-foil texture
+    ctx.strokeStyle = 'rgba(255, 249, 232, 0.14)';
+    ctx.lineWidth = 1;
+    for (let x = -rect.height; x < rect.width + rect.height; x += 9) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x + rect.height * 0.65, rect.height);
+      ctx.stroke();
+    }
+
+    // Refined double-line antique-gold & burgundy foil border
+    ctx.strokeStyle = 'rgba(43, 10, 19, 0.55)';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(10, 10, rect.width - 20, rect.height - 20);
+
+    ctx.strokeStyle = 'rgba(43, 10, 19, 0.28)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(16, 16, rect.width - 32, rect.height - 32);
+
+    // Small ornamental corner diamonds on foil
+    const corners = [
+      [16, 16],
+      [rect.width - 16, 16],
+      [16, rect.height - 16],
+      [rect.width - 16, rect.height - 16],
+    ];
+    ctx.fillStyle = 'rgba(43, 10, 19, 0.55)';
+    corners.forEach(([cx, cy]) => {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 4);
+      ctx.lineTo(cx + 4, cy);
+      ctx.lineTo(cx, cy + 4);
+      ctx.lineTo(cx - 4, cy);
+      ctx.closePath();
+      ctx.fill();
+    });
+
+    // Display ONLY "SCRATCH TO REVEAL" (or Marathi equivalent) before scratching
+    ctx.fillStyle = '#2B0A13';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const fontSize = rect.width < 360 ? 13 : 15;
+    ctx.font = isMarathi
+      ? `600 ${fontSize}px "Noto Serif Devanagari", serif`
+      : `700 ${fontSize}px "Cinzel Decorative", Georgia, serif`;
+    ctx.fillText(copy.scratchLabel, rect.width / 2, rect.height / 2, rect.width - 56);
+  }, [copy.scratchLabel, isMarathi]);
+
+  useEffect(() => {
+    if (isRevealed) {
+      playRoyalChime([523.25, 659.25, 783.99, 1046.5]);
+      return;
+    }
+    drawFoilSurface();
+
+    const container = containerRef.current;
+    if (!container || typeof ResizeObserver === 'undefined') return;
+
+    const observer = new ResizeObserver(() => {
+      if (!isRevealed && !hasScratched) {
+        drawFoilSurface();
+      }
+    });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [drawFoilSurface, isRevealed, hasScratched]);
+
+  const checkRevealProgress = useCallback(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || isRevealed) return;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return;
+
+    const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    let transparentCount = 0;
+    let sampledCount = 0;
+
+    for (let i = 3; i < data.length; i += 16) {
+      sampledCount += 1;
+      if (data[i] < 128) {
+        transparentCount += 1;
+      }
+    }
+
+    if (sampledCount > 0 && transparentCount / sampledCount >= REVEAL_THRESHOLD) {
+      setIsRevealed(true);
+    }
+  }, [isRevealed]);
+
+  const drawStrokeSegment = useCallback((points) => {
+    const canvas = canvasRef.current;
+    if (!canvas || points.length === 0) return;
+
+    const rect = canvas.getBoundingClientRect();
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return;
+
+    const dpr = canvas.width / Math.max(rect.width, 1);
+    const brushRadius = Math.max(18, Math.round(rect.width * 0.062));
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = brushRadius * 2;
+    ctx.strokeStyle = '#000';
+    ctx.fillStyle = '#000';
+
+    if (!lastPointRef.current) {
+      const first = points[0];
+      const x = first.clientX - rect.left;
+      const y = first.clientY - rect.top;
+      ctx.beginPath();
+      ctx.arc(x, y, brushRadius, 0, Math.PI * 2);
+      ctx.fill();
+      lastPointRef.current = { x, y };
+      if (points.length === 1) return;
+    }
+
+    ctx.beginPath();
+    ctx.moveTo(lastPointRef.current.x, lastPointRef.current.y);
+    for (const pt of points) {
+      const x = pt.clientX - rect.left;
+      const y = pt.clientY - rect.top;
+      ctx.lineTo(x, y);
+      lastPointRef.current = { x, y };
+    }
+    ctx.stroke();
+  }, []);
+
+  const handlePointerDown = (event) => {
+    if (isRevealed) return;
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+    isDrawingRef.current = true;
+    setHasScratched(true);
+    lastPointRef.current = null;
+    drawStrokeSegment([{ clientX: event.clientX, clientY: event.clientY }]);
+  };
+
+  const handlePointerMove = (event) => {
+    if (!isDrawingRef.current || isRevealed) return;
+    const coalesced = event.nativeEvent?.getCoalescedEvents?.();
+    const pts =
+      coalesced && coalesced.length > 0
+        ? coalesced
+        : [{ clientX: event.clientX, clientY: event.clientY }];
+    drawStrokeSegment(pts);
+    strokeCountRef.current += 1;
+    if (strokeCountRef.current % 6 === 0) {
+      checkRevealProgress();
+    }
+  };
+
+  const handlePointerEnd = () => {
+    if (!isDrawingRef.current) return;
+    isDrawingRef.current = false;
+    lastPointRef.current = null;
+    checkRevealProgress();
+  };
+
+  const handleReplay = () => {
+    setIsRevealed(false);
+    setHasScratched(false);
+    strokeCountRef.current = 0;
+    window.requestAnimationFrame(() => {
+      drawFoilSurface();
+    });
+  };
+
+  return (
+    <div className="mx-auto flex w-full max-w-[min(100%,420px)] sm:max-w-[500px] lg:max-w-[520px] flex-col items-center">
+      {/* Interactive Scratch Container */}
+      <div
+        ref={containerRef}
+        className="relative w-full aspect-[16/8.5] sm:aspect-[16/9] min-h-[160px] sm:min-h-[240px] overflow-hidden rounded-xl border border-[#C6A15B]/75 bg-gradient-to-b from-[#3B101B] via-[#2A0912] to-[#1A060B] p-1.5 shadow-[0_18px_48px_rgba(0,0,0,0.65)] select-none"
+      >
+        {/* Inner Double-Line Gold Frame for Revealed Royal Card */}
+        <motion.div
+          aria-hidden={!isRevealed}
+          initial={false}
+          animate={
+            isRevealed
+              ? { opacity: 1, y: 0, scale: 1 }
+              : { opacity: 1, y: prefersReducedMotion ? 0 : 4, scale: prefersReducedMotion ? 1 : 0.985 }
+          }
+          transition={{ duration: prefersReducedMotion ? 0.2 : 0.55, ease: 'easeOut' }}
+          className="relative z-10 flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-lg border border-[#E9D4A5]/35 px-4 py-3 sm:py-4 text-center"
+        >
+          {/* One-shot subtle gold shimmer sweep & celebratory sparkles upon reveal */}
+          {isRevealed && !prefersReducedMotion && (
+            <>
+              <motion.div
+                aria-hidden="true"
+                initial={{ x: '-120%' }}
+                animate={{ x: '220%' }}
+                transition={{ duration: 1.25, ease: 'easeInOut' }}
+                className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-[#E9D4A5]/22 to-transparent"
+              />
+              {Array.from({ length: 10 }, (_, idx) => {
+                const angle = (idx / 10) * Math.PI * 2;
+                const dist = 62 + (idx % 3) * 24;
+                return (
+                  <motion.span
+                    key={idx}
+                    aria-hidden="true"
+                    initial={{ opacity: 0.95, scale: 0.4, x: 0, y: 0 }}
+                    animate={{
+                      opacity: 0,
+                      scale: 1.1,
+                      x: Math.cos(angle) * dist,
+                      y: Math.sin(angle) * (dist * 0.55),
+                    }}
+                    transition={{ duration: 1.15, delay: idx * 0.03, ease: 'easeOut' }}
+                    className="pointer-events-none absolute left-1/2 top-1/2 h-1.5 w-1.5 rounded-full bg-[#E9D4A5] shadow-[0_0_8px_#E9D4A5]"
+                  />
+                );
+              })}
+            </>
+          )}
+
+          <CornerFiligree position="top-left" className="absolute left-1.5 top-1.5 h-5 w-5 opacity-80" />
+          <CornerFiligree position="top-right" className="absolute right-1.5 top-1.5 h-5 w-5 opacity-80" />
+          <CornerFiligree position="bottom-left" className="absolute bottom-1.5 left-1.5 h-5 w-5 opacity-80" />
+          <CornerFiligree position="bottom-right" className="absolute bottom-1.5 right-1.5 h-5 w-5 opacity-80" />
+
+          <p
+            lang={isMarathi ? 'mr' : 'en'}
+            className="royal-gold-gradient-text text-[clamp(1.55rem,5vw,2.65rem)] font-bold tracking-[0.14em]"
+            style={{
+              fontFamily: isMarathi
+                ? 'var(--font-marathi-display)'
+                : 'var(--font-royal)',
+            }}
+          >
+            {copy.revealedDate}
+          </p>
+
+          <GoldDivider className="my-2 sm:my-2.5 max-w-[140px]" />
+
+          <p
+            lang={isMarathi ? 'mr' : 'en'}
+            className="text-xs sm:text-sm font-semibold uppercase tracking-[0.28em] text-[#E9D4A5]"
+            style={{
+              fontFamily: isMarathi
+                ? 'var(--font-marathi-body)'
+                : 'var(--font-royal)',
+            }}
+          >
+            {copy.saveTheDate}
+          </p>
+
+          <p
+            lang={isMarathi ? 'mr' : 'en'}
+            className="mt-1 sm:mt-1.5 text-xs sm:text-sm tracking-[0.2em] text-[#F5EBDD]/85"
+            style={{
+              fontFamily: isMarathi
+                ? 'var(--font-marathi-body)'
+                : 'var(--font-serif-elegant)',
+            }}
+          >
+            {copy.timeNote}
+          </p>
+        </motion.div>
+
+        {/* 100% Opaque Gold Foil Scratch Canvas (above reveal content) */}
+        <canvas
+          ref={canvasRef}
+          aria-label={copy.scratchLabel}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerEnd}
+          onPointerCancel={handlePointerEnd}
+          className={`absolute inset-0 z-20 h-full w-full touch-none cursor-grab active:cursor-grabbing transition-opacity duration-500 ${
+            isRevealed ? 'opacity-0 pointer-events-none' : 'opacity-100'
+          }`}
+        />
+
+        {/* Subtle CSS Gold Shimmer on Unscratched Foil */}
+        {!isRevealed && !hasScratched && !prefersReducedMotion && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-30 overflow-hidden"
+          >
+            <div className="royal-foil-shimmer h-full w-1/3 bg-gradient-to-r from-transparent via-white/22 to-transparent" />
+          </div>
+        )}
+      </div>
+
+      {/* Accessible Controls: Reveal Date & Replay Scratch */}
+      <div className="mt-4 flex items-center justify-center gap-4">
+        {!isRevealed && (
+          <button
+            type="button"
+            onClick={() => setIsRevealed(true)}
+            className="cursor-pointer rounded-full border border-[#C6A15B]/50 bg-[#2A0A13]/85 px-5 py-2 text-[11px] uppercase tracking-[0.18em] text-[#E9D4A5]/95 transition-colors hover:border-[#E9D4A5] hover:text-[#F5EBDD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D4A5]"
+            style={{
+              fontFamily: isMarathi
+                ? 'var(--font-marathi-body)'
+                : 'var(--font-royal)',
+            }}
+          >
+            {copy.revealFallback}
+          </button>
+        )}
+
+        {(isRevealed || hasScratched) && (
+          <button
+            type="button"
+            onClick={handleReplay}
+            className="cursor-pointer rounded-full border border-[#C6A15B]/60 bg-[#164E4A]/60 px-5 py-2 text-[11px] uppercase tracking-[0.18em] text-[#E9D4A5] transition-colors hover:border-[#E9D4A5] hover:bg-[#164E4A]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D4A5]"
+            style={{
+              fontFamily: isMarathi
+                ? 'var(--font-marathi-body)'
+                : 'var(--font-royal)',
+            }}
+          >
+            {copy.replayLabel}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}

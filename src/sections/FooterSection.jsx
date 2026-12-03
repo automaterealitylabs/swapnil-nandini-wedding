@@ -134,6 +134,26 @@ export function FooterSection({ language = 'en' }) {
           </svg>
           <span>{copy.backToTop}</span>
         </motion.button>
+
+        <p
+          lang={isMarathi ? 'mr' : 'en'}
+          className="mt-8 border-t border-[#C6A15B]/20 pt-4 text-[11px] sm:text-xs tracking-[0.14em] text-[#E9D4A5]/70"
+          style={{
+            fontFamily: isMarathi
+              ? 'var(--font-marathi-body)'
+              : 'var(--font-serif-elegant)',
+          }}
+        >
+          {copy.creditPrefix}{' '}
+          <a
+            href={copy.creditUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#E9D4A5] underline decoration-[#C6A15B]/50 underline-offset-4 transition-colors hover:text-[#F5EBDD] hover:decoration-[#E9D4A5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D4A5] rounded"
+          >
+            {copy.creditName}
+          </a>
+        </p>
       </motion.div>
     </footer>
   );

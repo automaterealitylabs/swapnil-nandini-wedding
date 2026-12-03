@@ -377,6 +377,9 @@ export const INVITATION_META = {
       thankYouSub: 'With heartfelt gratitude from the Hargude Family',
       familyName: 'Hargude Family · समस्त हारगुडे परिवार',
       backToTop: 'Back to Top',
+      creditPrefix: 'Crafted by',
+      creditName: 'Automate Reality Labs',
+      creditUrl: 'https://github.com/automaterealitylabs',
     },
     mr: {
       couple: 'स्वप्नील & नंदिनी',
@@ -386,6 +389,9 @@ export const INVITATION_META = {
       thankYouSub: 'समस्त हारगुडे परिवारातर्फे स्नेहपूर्ण आभार',
       familyName: 'समस्त हारगुडे परिवार',
       backToTop: 'वर जा',
+      creditPrefix: 'निर्मिती :',
+      creditName: 'Automate Reality Labs',
+      creditUrl: 'https://github.com/automaterealitylabs',
     },
   },
 };

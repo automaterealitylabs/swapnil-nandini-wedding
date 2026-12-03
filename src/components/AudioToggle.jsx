@@ -13,9 +13,15 @@ export function AudioToggle({ isPlaying, onToggle }) {
       whileTap={{ scale: 0.95 }}
       aria-label={isPlaying ? 'Stop wedding music' : 'Play wedding music'}
       aria-pressed={isPlaying}
-      className="fixed bottom-4 left-4 z-50 inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-[#C6A15B]/70 bg-[#1A060B]/88 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E9D4A5] shadow-[0_6px_24px_rgba(0,0,0,0.65)] backdrop-blur-md transition-colors hover:border-[#E9D4A5] hover:bg-[#2B0A13]/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D4A5]"
+      className="fixed bottom-4 left-4 z-50 inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border border-[#C6A15B]/75 bg-gradient-to-b from-[#2C0B15]/92 to-[#160D0E]/95 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E9D4A5] shadow-[0_8px_26px_rgba(0,0,0,0.65)] backdrop-blur-md transition-all hover:border-[#E9D4A5] hover:shadow-[0_0_20px_rgba(233,212,165,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D4A5]"
       style={{ fontFamily: 'var(--font-royal)' }}
     >
+      {isPlaying && (
+        <span
+          aria-hidden="true"
+          className="h-1.5 w-1.5 rounded-full bg-[#E9D4A5] shadow-[0_0_6px_#E9D4A5]"
+        />
+      )}
       <span className="relative flex h-4 w-4 items-center justify-center">
         {isPlaying ? (
           <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4">

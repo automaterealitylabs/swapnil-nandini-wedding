@@ -47,7 +47,7 @@ export function SunsetLandscape({ palaceY, isActive = true }) {
             alt=""
             decoding="async"
             draggable={false}
-            className="h-full w-full object-cover object-bottom md:object-[50%_92%] select-none pointer-events-none"
+            className="h-full w-full object-cover object-bottom md:object-[50%_92%] contrast-[1.03] saturate-[1.04] select-none pointer-events-none"
           />
         </picture>
       </motion.div>

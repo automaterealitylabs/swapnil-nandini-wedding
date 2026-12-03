@@ -18,7 +18,7 @@ export function SunsetSky({ skyY, beamsY }) {
       {/* Seamless Blue -> Peach -> Amber Sky Backdrop */}
       <motion.div
         style={{ y: skyY }}
-        className="absolute -inset-y-10 inset-x-0 bg-[linear-gradient(180deg,#4A78A0_0%,#7AA4C4_24%,#E8B58F_54%,#F2A368_76%,#3B101B_100%)]"
+        className="absolute -inset-y-10 inset-x-0 bg-[linear-gradient(180deg,#3E6A92_0%,#6D97BA_24%,#E3AF88_54%,#EF9E63_76%,#350E18_100%)]"
       />
 
       {/* Delicate Warm Golden Sunset Glow Behind the Palace */}

@@ -60,10 +60,10 @@ export function SunsetHero({
         <SunsetSky skyY={skyY} beamsY={beamsY} />
         <SunsetLandscape palaceY={palaceY} isActive={isRevealed} />
 
-        {/* Soft Top-to-Upper-Sky Contrast Gradient (keeps palace bright & dominant) */}
+        {/* Soft Top-to-Upper-Sky Contrast Gradient (balances sky brightness with gold typography) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[54%] bg-gradient-to-b from-[#1A060C]/62 via-[#240912]/28 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[56%] bg-gradient-to-b from-[#16070B]/70 via-[#240912]/32 to-transparent"
         />
 
         {/* Floating Rose Petals (behind main text) */}
@@ -112,7 +112,7 @@ export function SunsetHero({
           {/* 1–3. Dramatically Large Stacked Couple Names — Cinematic Title Sequence */}
           <h1
             aria-label={`${copy.groom} ${copy.ampersand} ${copy.bride}`}
-            className="mt-1 sm:mt-1 flex w-full flex-col items-center overflow-visible drop-shadow-[0_4px_18px_rgba(0,0,0,0.75)]"
+            className="mt-2 sm:mt-2 flex w-full flex-col items-center overflow-visible drop-shadow-[0_6px_24px_rgba(0,0,0,0.82)]"
           >
             {/* 1. Swapnil / स्वप्नील — masked calligraphic reveal + golden light sweep */}
             <motion.span
@@ -180,7 +180,7 @@ export function SunsetHero({
                 delay: prefersReducedMotion ? 0 : 1.25,
                 ease: ROYAL_EASE,
               }}
-              className="-my-2 sm:-my-3 block px-3 py-1 text-[clamp(1.75rem,4.5vw,3.25rem)] [@media(max-height:540px)]:text-[1.35rem] font-normal leading-none text-[#E9D4A5] drop-shadow-[0_0_16px_rgba(233,212,165,0.45)]"
+              className="-my-1.5 sm:-my-2.5 block px-3 py-1 text-[clamp(1.75rem,4.5vw,3.25rem)] [@media(max-height:540px)]:text-[1.35rem] font-normal leading-none text-[#F3DFB2] drop-shadow-[0_2px_14px_rgba(0,0,0,0.7)]"
               style={{ fontFamily: 'var(--font-script)' }}
             >
               {copy.ampersand}
@@ -249,11 +249,11 @@ export function SunsetHero({
           <button
             type="button"
             onClick={handleScrollToNext}
-            className="group inline-flex min-h-[44px] cursor-pointer flex-col items-center gap-1 px-4 py-1 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D4A5] rounded-md"
+            className="group inline-flex min-h-[44px] cursor-pointer flex-col items-center gap-1 rounded-full border border-[#C6A15B]/45 bg-[#160D0E]/55 px-5 py-1.5 text-center backdrop-blur-sm transition-all duration-300 hover:border-[#E9D4A5]/85 hover:bg-[#280A13]/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D4A5]"
           >
             <span
               lang={isMarathi ? 'mr' : 'en'}
-              className="text-[clamp(0.58rem,1.2vw,0.74rem)] font-semibold uppercase tracking-[0.24em] text-[#E9D4A5] drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] transition-colors group-hover:text-[#F5EBDD]"
+              className="text-[clamp(0.58rem,1.2vw,0.72rem)] font-semibold uppercase tracking-[0.24em] text-[#E9D4A5] drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] transition-colors group-hover:text-[#FFF8EA]"
               style={{
                 fontFamily: isMarathi
                   ? 'var(--font-marathi-body)'

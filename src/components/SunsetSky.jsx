@@ -1,12 +1,15 @@
 import { motion } from 'framer-motion';
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 /**
  * Tall cinematic sunset sky backdrop:
  * - Blue-to-peach-to-amber sunset sky gradient
- * - Delicate warm atmospheric glow behind the palace
+ * - Delicate breathing warm golden sunset glow behind the palace
  * - Subtle radial sunbeams originating behind the central palace dome
  */
 export function SunsetSky({ skyY, beamsY }) {
+  const prefersReducedMotion = usePrefersReducedMotion();
+
   return (
     <div
       aria-hidden="true"
@@ -18,8 +21,16 @@ export function SunsetSky({ skyY, beamsY }) {
         className="absolute -inset-y-10 inset-x-0 bg-[linear-gradient(180deg,#4A78A0_0%,#7AA4C4_24%,#E8B58F_54%,#F2A368_76%,#3B101B_100%)]"
       />
 
-      {/* Delicate Warm Atmospheric Glow Behind the Palace */}
-      <div className="absolute left-1/2 top-[56%] -translate-x-1/2 -translate-y-1/2 h-[70vmax] w-[90vmax] rounded-full bg-[radial-gradient(circle,rgba(255,224,170,0.28)_0%,rgba(244,167,108,0.12)_45%,transparent_72%)]" />
+      {/* Delicate Warm Golden Sunset Glow Behind the Palace */}
+      <motion.div
+        animate={
+          prefersReducedMotion
+            ? undefined
+            : { opacity: [0.75, 1, 0.78], scale: [0.98, 1.03, 0.99] }
+        }
+        transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute left-1/2 top-[56%] -translate-x-1/2 -translate-y-1/2 h-[70vmax] w-[90vmax] rounded-full bg-[radial-gradient(circle,rgba(255,224,170,0.32)_0%,rgba(244,167,108,0.14)_45%,transparent_72%)]"
+      />
 
       {/* Dramatic Radial Sunbeams Originating Behind the Palace Dome */}
       <motion.div

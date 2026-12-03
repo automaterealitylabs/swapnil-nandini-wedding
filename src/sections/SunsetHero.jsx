@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import {
-  createFadeIn,
+  ROYAL_EASE,
   createFadeUp,
   createLetterReveal,
 } from '../animations/royalMotion';
@@ -79,9 +79,9 @@ export function SunsetHero({ language: controlledLanguage, onLanguageChange }) {
           style={{ y: titleY, opacity: titleOpacity }}
           className="relative z-20 mx-auto mt-2 sm:mt-0.5 mb-auto flex w-full min-w-0 max-w-4xl flex-col items-center overflow-visible pb-[clamp(7.5rem,24dvh,15rem)] lg:pb-[clamp(10rem,28dvh,16rem)] [@media(max-height:540px)]:pb-20 text-center"
         >
-          {/* 1. SHUBH VIVAH — gentle fade-in + gradual letter-spacing reveal */}
+          {/* 4. SHUBH VIVAH — subtle fade-in after both couple names have settled */}
           <motion.p
-            {...createLetterReveal(prefersReducedMotion, 0.1, '0.18em', '0.34em', 0.85)}
+            {...createLetterReveal(prefersReducedMotion, 2.65, '0.2em', '0.34em', 0.85)}
             lang={isMarathi ? 'mr' : 'en'}
             className="max-w-full text-[clamp(0.7rem,1.35vw,0.92rem)] font-semibold uppercase text-[#E9D4A5] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]"
             style={{
@@ -93,16 +93,42 @@ export function SunsetHero({ language: controlledLanguage, onLanguageChange }) {
             {copy.eyebrow}
           </motion.p>
 
-          {/* 2–4. Dramatically Large Stacked Couple Names */}
+          {/* 1–3. Dramatically Large Stacked Couple Names — Cinematic Title Sequence */}
           <h1
             aria-label={`${copy.groom} ${copy.ampersand} ${copy.bride}`}
             className="mt-1 sm:mt-1 flex w-full flex-col items-center overflow-visible drop-shadow-[0_4px_18px_rgba(0,0,0,0.75)]"
           >
-            {/* 2. Swapnil / स्वप्नील — generous line-height & padding prevent Great Vibes S/N clipping */}
+            {/* 1. Swapnil / स्वप्नील — masked calligraphic reveal + golden light sweep */}
             <motion.span
-              {...createFadeUp(prefersReducedMotion, 0.3, 18, 0.85)}
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : {
+                      opacity: 0,
+                      y: 14,
+                      clipPath: 'inset(0% 100% 0% 0%)',
+                    }
+              }
+              animate={
+                prefersReducedMotion
+                  ? { opacity: 1 }
+                  : {
+                      opacity: 1,
+                      y: 0,
+                      clipPath: 'inset(0% 0% 0% 0%)',
+                    }
+              }
+              transition={{
+                duration: prefersReducedMotion ? 0.25 : 1.25,
+                delay: prefersReducedMotion ? 0 : 0.25,
+                ease: ROYAL_EASE,
+              }}
               lang={isMarathi ? 'mr' : 'en'}
-              className={`royal-gold-gradient-text inline-block overflow-visible px-6 sm:px-10 py-2 sm:py-3 -my-2 sm:-my-3 font-normal leading-[1.22] ${
+              className={`${
+                prefersReducedMotion
+                  ? 'royal-gold-gradient-text'
+                  : 'royal-gold-sweep-text'
+              } inline-block overflow-visible px-6 sm:px-10 py-2 sm:py-3 -my-2 sm:-my-3 font-normal leading-[1.22] ${
                 isMarathi
                   ? 'text-[clamp(2.9rem,min(13vw,11.5dvh),6.25rem)]'
                   : 'text-[clamp(3.6rem,min(18.5vw,12.8dvh),7.75rem)]'
@@ -111,25 +137,66 @@ export function SunsetHero({ language: controlledLanguage, onLanguageChange }) {
                 fontFamily: isMarathi
                   ? 'var(--font-marathi-display)'
                   : 'var(--font-script)',
+                animationDelay: prefersReducedMotion ? undefined : '0.45s',
               }}
             >
               {copy.groom}
             </motion.span>
 
-            {/* 3. & — graceful decorative separator */}
+            {/* 2. & — graceful ornamental flourish after Swapnil */}
             <motion.span
-              {...createFadeIn(prefersReducedMotion, 0.55, 0.65)}
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.76, rotate: -6, y: 8 }
+              }
+              animate={
+                prefersReducedMotion
+                  ? { opacity: 1 }
+                  : { opacity: 1, scale: 1, rotate: 0, y: 0 }
+              }
+              transition={{
+                duration: prefersReducedMotion ? 0.2 : 0.85,
+                delay: prefersReducedMotion ? 0 : 1.25,
+                ease: ROYAL_EASE,
+              }}
               className="-my-2 sm:-my-3 block px-3 py-1 text-[clamp(1.75rem,4.5vw,3.25rem)] [@media(max-height:540px)]:text-[1.35rem] font-normal leading-none text-[#E9D4A5] drop-shadow-[0_0_16px_rgba(233,212,165,0.45)]"
               style={{ fontFamily: 'var(--font-script)' }}
             >
               {copy.ampersand}
             </motion.span>
 
-            {/* 4. Nandini / नंदिनी */}
+            {/* 3. Nandini / नंदिनी — masked calligraphic reveal + golden shimmer sweep */}
             <motion.span
-              {...createFadeUp(prefersReducedMotion, 0.72, 18, 0.85)}
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : {
+                      opacity: 0,
+                      y: 14,
+                      clipPath: 'inset(0% 100% 0% 0%)',
+                    }
+              }
+              animate={
+                prefersReducedMotion
+                  ? { opacity: 1 }
+                  : {
+                      opacity: 1,
+                      y: 0,
+                      clipPath: 'inset(0% 0% 0% 0%)',
+                    }
+              }
+              transition={{
+                duration: prefersReducedMotion ? 0.25 : 1.25,
+                delay: prefersReducedMotion ? 0 : 1.65,
+                ease: ROYAL_EASE,
+              }}
               lang={isMarathi ? 'mr' : 'en'}
-              className={`royal-gold-gradient-text inline-block overflow-visible px-6 sm:px-10 py-2 sm:py-3 -my-2 sm:-my-3 font-normal leading-[1.22] ${
+              className={`${
+                prefersReducedMotion
+                  ? 'royal-gold-gradient-text'
+                  : 'royal-gold-sweep-text'
+              } inline-block overflow-visible px-6 sm:px-10 py-2 sm:py-3 -my-2 sm:-my-3 font-normal leading-[1.22] ${
                 isMarathi
                   ? 'text-[clamp(2.9rem,min(13vw,11.5dvh),6.25rem)]'
                   : 'text-[clamp(3.6rem,min(18.5vw,12.8dvh),7.75rem)]'
@@ -138,6 +205,7 @@ export function SunsetHero({ language: controlledLanguage, onLanguageChange }) {
                 fontFamily: isMarathi
                   ? 'var(--font-marathi-display)'
                   : 'var(--font-script)',
+                animationDelay: prefersReducedMotion ? undefined : '1.85s',
               }}
             >
               {copy.bride}
@@ -145,9 +213,9 @@ export function SunsetHero({ language: controlledLanguage, onLanguageChange }) {
           </h1>
         </motion.div>
 
-        {/* Refined Scroll Cue */}
+        {/* 5. Refined Scroll Cue — reveals last */}
         <motion.div
-          {...createFadeUp(prefersReducedMotion, 0.96, 8, 0.65)}
+          {...createFadeUp(prefersReducedMotion, 3.15, 10, 0.7)}
           className="relative z-20 flex flex-col items-center pt-1"
         >
           <button

@@ -118,6 +118,33 @@
   color: transparent;
 }
 
+@keyframes royal-gold-text-sweep {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.royal-gold-sweep-text {
+  background-image: linear-gradient(
+    115deg,
+    #F5EBDD 0%,
+    #E9D4A5 26%,
+    #FFF7DE 46%,
+    #E9D4A5 62%,
+    #C6A15B 84%,
+    #E9D4A5 100%
+  );
+  background-size: 220% 100%;
+  background-position: 100% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: royal-gold-text-sweep 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @keyframes royal-dust-float {
   0% {
     opacity: 0;
@@ -168,16 +195,16 @@
 
 @keyframes royal-cinema-zoom {
   0% {
-    transform: scale(1);
+    transform: scale(1.06);
   }
   100% {
-    transform: scale(1.045);
+    transform: scale(1);
   }
 }
 
 .royal-cinema-zoom {
-  animation: royal-cinema-zoom 28s ease-in-out infinite alternate;
-  transform-origin: 50% 75%;
+  animation: royal-cinema-zoom 24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: 50% 72%;
 }
 
 @keyframes royal-foil-shimmer {

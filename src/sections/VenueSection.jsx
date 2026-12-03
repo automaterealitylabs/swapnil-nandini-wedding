@@ -99,6 +99,7 @@ export function VenueSection({ language = 'en' }) {
                 title={copy.name}
                 src={INVITATION_META.venue.mapsEmbedUrl}
                 loading="lazy"
+                sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="h-56 sm:h-72 w-full border-0"
               />

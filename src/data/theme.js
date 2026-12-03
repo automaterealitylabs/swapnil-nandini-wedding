@@ -379,7 +379,10 @@ export const INVITATION_META = {
       backToTop: 'Back to Top',
       creditPrefix: 'Crafted by',
       creditName: 'Automate Reality Labs',
-      creditUrl: 'https://github.com/automaterealitylabs',
+      creditUrl: 'https://www.automaterealitylabs.in/',
+      creditPhoneLabel: 'Contact:',
+      creditPhoneDisplay: '8605832851',
+      creditPhoneHref: 'tel:+918605832851',
     },
     mr: {
       couple: 'स्वप्नील & नंदिनी',
@@ -391,7 +394,10 @@ export const INVITATION_META = {
       backToTop: 'वर जा',
       creditPrefix: 'निर्मिती :',
       creditName: 'Automate Reality Labs',
-      creditUrl: 'https://github.com/automaterealitylabs',
+      creditUrl: 'https://www.automaterealitylabs.in/',
+      creditPhoneLabel: 'संपर्क :',
+      creditPhoneDisplay: '8605832851',
+      creditPhoneHref: 'tel:+918605832851',
     },
   },
 };
